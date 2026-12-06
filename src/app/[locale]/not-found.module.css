@@ -1,0 +1,21 @@
+.box {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  max-width: 860px;
+  padding-top: clamp(24px, 6vw, 72px);
+}
+.code {
+  font-size: clamp(4rem, 3rem + 6vw, 8rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}

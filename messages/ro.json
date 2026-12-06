@@ -1,0 +1,430 @@
+{
+  "meta": {
+    "title": "FastApostille · Apostilă pentru acte din Marea Britanie, în limba română",
+    "description": "Verificăm actul, îl depunem la FCDO și vi-l trimitem înapoi. Comandați online, vedeți prețul întreg înainte să plătiți și urmăriți comanda pas cu pas."
+  },
+  "nav": {
+    "skip": "Mergeți la conținut",
+    "home": "Acasă",
+    "prices": "Prețuri",
+    "how": "Cum funcționează",
+    "check": "Verificați actul",
+    "track": "Urmăriți comanda",
+    "order": "Comandați",
+    "menu": "Meniu",
+    "switchTo": "English",
+    "switchLabel": "Schimbați limba în engleză"
+  },
+  "whatsapp": {
+    "short": "WhatsApp",
+    "prefill": "Bună ziua! Aș dori să verific dacă un act se poate apostila.",
+    "photo": "Trimiteți o poză cu actul pe WhatsApp"
+  },
+  "lines": {
+    "fcdo": "Taxa FCDO",
+    "service": "Serviciul nostru, cu TVA",
+    "certification": "Certificare la solicitor",
+    "translation": "Traducere autorizată",
+    "return": "Returul",
+    "total": "Total",
+    "includes": "Include taxa FCDO și TVA."
+  },
+  "footer": {
+    "disclaimer": "Nu suntem o instituție a statului. Trimitem actele la FCDO în numele dumneavoastră.",
+    "direct": "Puteți aplica și direct, pe gov.uk.",
+    "companyLine": "{company} · Număr de firmă {number} · Înregistrată la ICO: {ico}",
+    "contact": "Contact",
+    "service": "Serviciu",
+    "legal": "Legal",
+    "terms": "Termeni și condiții",
+    "privacy": "Confidențialitate",
+    "cookies": "Cookie-uri",
+    "faq": "Întrebări frecvente",
+    "demo": "Versiune de prezentare. Prețurile și datele firmei se completează după confirmare."
+  },
+  "home": {
+    "title": "Apostilă pentru actele din Marea Britanie, în limba română.",
+    "lead": "Verificăm actul, îl depunem la FCDO și vi-l trimitem înapoi. Vedeți prețul întreg înainte să plătiți și știți în fiecare zi unde este actul.",
+    "ctaOrder": "Începeți comanda",
+    "ctaCheck": "Nu știți dacă actul se poate apostila?",
+    "figures": {
+      "f1": "taxa FCDO, inclusă în prețul afișat",
+      "f2": "zile lucrătoare poate dura dacă trimiteți singur actul la FCDO",
+      "f3": "de la comandă la livrare, cu oameni care vă răspund în română"
+    },
+    "whatTitle": "Ce este apostila",
+    "whatBody": "Apostila este o ștampilă pusă de FCDO (Ministerul de Externe britanic) pe un act emis în Marea Britanie. Cu ea, actul este recunoscut în România și în celelalte țări care au semnat Convenția de la Haga. Fără ea, primăria, notarul sau consulatul vă pot refuza actul.",
+    "howTitle": "Cum funcționează",
+    "howLead": "De la comandă până când actul ajunge înapoi la dumneavoastră. Fiecare pas apare în pagina comenzii, cu data lui.",
+    "steps": {
+      "s1t": "Comandați online",
+      "s1b": "Alegeți actul, țara și viteza. Vedeți prețul și data estimată, apoi plătiți cu cardul, Apple Pay sau Google Pay.",
+      "s2t": "Trimiteți actul",
+      "s2b": "Puneți actul și foaia de comandă într-un plic și îl trimiteți prin Royal Mail Special Delivery.",
+      "s3t": "Îl verificăm și îl depunem",
+      "s3b": "Un om din echipă verifică actul. Dacă e nevoie de certificare la solicitor, ne ocupăm noi. Apoi îl depunem la FCDO.",
+      "s4t": "Îl primiți înapoi",
+      "s4b": "Vă trimitem actul apostilat cu număr de urmărire și o copie scanată pe email."
+    },
+    "pricesTitle": "Prețul întreg, de la început",
+    "pricesLead": "Prețul afișat include taxa FCDO și TVA. Returul se adaugă separat, după cum alegeți să primiți actul.",
+    "perDocument": "pe act",
+    "pricesMore": "Toate prețurile",
+    "sameDay": "Aceeași zi",
+    "sameDayBody": "Doar cu aprobarea FCDO. Scrieți-ne și vă spunem dacă se poate.",
+    "sameDayCta": "Întrebați pe WhatsApp",
+    "docsTitle": "Ce acte apostilăm",
+    "docsLead": "FCDO apostilează doar acte emise în Marea Britanie. Unele merg direct, altele trebuie întâi certificate de un solicitor. În formular, certificarea se adaugă singură la preț.",
+    "docsDirect": "Merg direct la FCDO",
+    "docsCertified": "Au nevoie întâi de certificare la solicitor",
+    "docsMissing": "Actul dumneavoastră nu este pe listă?",
+    "trackTitle": "Știți mereu unde este actul",
+    "trackLead": "FCDO nu oferă urmărire. Noi da: un link privat și un email la fiecare pas.",
+    "trackCta": "Vedeți un exemplu de comandă",
+    "translateTitle": "Apostilă și traducere, în aceeași comandă",
+    "translateBody": "Pentru certificatele de naștere, căsătorie și deces, adăugați traducerea autorizată în română la un preț fix. Primiți actul apostilat și traducerea împreună.",
+    "peopleTitle": "Fiecare act este verificat de un om",
+    "peopleBody": "Înainte să ajungă la FCDO, actul dumneavoastră este verificat de mână, rând cu rând. Dacă ceva nu e în regulă, vă sunăm înainte, nu după.",
+    "personRole1": "Fondatoare, verifică fiecare comandă",
+    "faqTitle": "Întrebări frecvente",
+    "faq": {
+      "q1": "Trebuie să trimit actul original?",
+      "a1": "Da, pentru certificatele de stare civilă, caziere și hotărâri trimiteți originalul sau o copie certificată emisă de oficiul care a eliberat actul. O fotocopie simplă nu poate fi apostilată.",
+      "q2": "Ce se întâmplă dacă actul nu poate fi apostilat?",
+      "a2": "Îl verificăm înainte să îl depunem. Dacă nu poate fi apostilat, vă sunăm, vă spunem ce opțiuni aveți și vă returnăm banii pentru partea care nu s-a făcut. FCDO nu returnează taxa dacă respinge un act deja depus, de aceea îl verificăm întâi.",
+      "q3": "Pot apostila aici un act românesc?",
+      "a3": "Nu. FCDO apostilează doar acte emise în Marea Britanie. Actele românești se apostilează în România, de exemplu la prefectură sau la Camera Notarilor, în funcție de act.",
+      "q4": "Cât durează?",
+      "a4": "Cu serviciul normal, 3–5 zile lucrătoare de la primirea actului, plus returul. Cu serviciul de a doua zi, actul pleacă înapoi în ziua lucrătoare următoare primirii. Data estimată o vedeți înainte să plătiți.",
+      "q5": "Pot trimite actul direct în România?",
+      "a5": "Da. Alegeți DHL internațional la retur și scrieți adresa din România, a dumneavoastră sau a unei rude.",
+      "q6": "Pot apostila mai multe acte în aceeași comandă?",
+      "a6": "Da. Adăugați câte acte aveți nevoie, fiecare cu țara, viteza și traducerea lui. Plătiți returul o singură dată."
+    },
+    "contactTitle": "Aveți o întrebare? Scrieți-ne.",
+    "contactLead": "Ne puteți trimite o poză cu actul pe WhatsApp și vă spunem dacă se poate apostila, cât costă și cât durează.",
+    "whatImageAlt": "Un act pe un birou alb, cu apostila prinsă în colț cu o panglică, lângă un stilou albastru.",
+    "howImageAlt": "Mâini care pun un act și foaia de comandă într-un plic alb, pe o masă albă.",
+    "peopleImageAlt": "Mâini care verifică un act rând cu rând, cu un pix albastru.",
+    "translateImageAlt": "Un act și traducerea lui, unul lângă altul, prinse cu agrafe albastre.",
+    "contactImageAlt": "Mâini care scot din plic actul apostilat, ajuns înapoi acasă.",
+    "trackScene": {
+      "order": "Comanda AP-0042",
+      "now": "Acum",
+      "nowTitle": "Depuse la FCDO",
+      "nowNext": "Pleacă înapoi spre dumneavoastră marți, 8 decembrie.",
+      "s1": "Primită",
+      "s2": "Verificată",
+      "s3": "La FCDO",
+      "s4": "Apostilată",
+      "s5": "Trimisă",
+      "s6": "Livrată",
+      "d1": "1 dec",
+      "d2": "2 dec",
+      "d3": "3 dec",
+      "notifFrom": "FastApostille",
+      "notifTime": "acum",
+      "notifTitle": "Actele sunt la FCDO",
+      "notifBody": "Vă scriem din nou când apostila e gata."
+    },
+    "docsDirectNote": "Prețul de bază, fără costuri în plus.",
+    "docsCertifiedNote": "Certificarea ({price}) se adaugă automat la preț.",
+    "reviews": {
+      "title": "Ce spun clienții noștri",
+      "lead": "Recenzii reale, lăsate pe Google de oameni care au folosit serviciul.",
+      "summary": "{rating} pe Google · {count} recenzii",
+      "stars": "5 din 5 stele"
+    }
+  },
+  "calc": {
+    "title": "Calculați prețul",
+    "document": "Actul",
+    "speed": "Viteza",
+    "translation": "Adăugați traducere autorizată în română",
+    "return": "Cum îl primiți înapoi",
+    "certNote": "Acest act trebuie întâi certificat de un solicitor. Ne ocupăm noi, costul este inclus mai jos.",
+    "backBy": "Înapoi la dumneavoastră până {date}",
+    "backByNote": "dacă trimiteți actul azi",
+    "collectFrom": "Gata de ridicat {date}",
+    "continue": "Continuați cu acest act"
+  },
+  "order": {
+    "title": "Comandă nouă",
+    "metaTitle": "Comandați apostila online",
+    "stages": {
+      "docs": "Acte",
+      "delivery": "Livrare",
+      "details": "Datele dvs.",
+      "pay": "Plată"
+    },
+    "back": "Înapoi",
+    "continue": "Continuați",
+    "change": "Schimbați",
+    "remove": "Ștergeți",
+    "summary": "Comanda dumneavoastră",
+    "showSummary": "Vedeți detaliile",
+    "hideSummary": "Ascundeți detaliile",
+    "empty": "Prețul apare după ce alegeți actul.",
+    "documentQ": "Ce act doriți să apostilați?",
+    "documentHint": "Alegeți actul așa cum arată el, nu ce vreți să faceți cu el.",
+    "documentSearch": "Căutați actul",
+    "documentNone": "Nu găsim acest act în listă.",
+    "documentMissing": "Actul nu e pe listă? Trimiteți-ne o poză pe WhatsApp.",
+    "certTitle": "Acest act trebuie întâi certificat de un solicitor",
+    "certBody": "FCDO apostilează doar semnătura unui oficial britanic. Pentru {doc}, un solicitor din UK confirmă întâi copia sau semnătura. Ne ocupăm noi de asta. Costul ({price}) este adăugat la preț.",
+    "countryQ": "În ce țară veți folosi actul?",
+    "countryHint": "Unele țări nu acceptă apostila și cer legalizare la ambasadă.",
+    "countryOther": "Altă țară",
+    "embassyTitle": "{country} nu acceptă apostila",
+    "embassyBody": "Actul trebuie legalizat și la ambasada țării. Prețul și durata depind de ambasadă, așa că vă facem o ofertă personală pe WhatsApp, de obicei în aceeași zi.",
+    "embassyCta": "Cereți o ofertă pe WhatsApp",
+    "embassyBack": "Alegeți altă țară",
+    "otherTitle": "Spuneți-ne țara pe WhatsApp",
+    "otherBody": "Verificăm dacă țara acceptă apostila și vă răspundem cu prețul exact.",
+    "speedQ": "Cât de repede aveți nevoie de el?",
+    "speedHint": "Timpul se numără din ziua în care actul ajunge la noi.",
+    "nextdayCutoff": "Ora limită: actul trebuie să ajungă la noi până la 10:30.",
+    "sameDayTitle": "Aveți nevoie de el chiar azi?",
+    "sameDayBody": "Serviciul în aceeași zi se face doar cu aprobarea FCDO. Sunați-ne sau scrieți-ne.",
+    "translationQ": "Doriți și traducerea autorizată?",
+    "translationHint": "Traducere făcută de un traducător autorizat, la preț fix. O primiți împreună cu actul apostilat.",
+    "translationNone": "Nu, doar apostila",
+    "translationRo": "Da, în română",
+    "translationEn": "Da, în engleză",
+    "translationOther": "Pentru acest act, prețul traducerii depinde de lungime. Vă trimitem prețul pe WhatsApp după comandă.",
+    "basketQ": "Actele din comandă",
+    "basketHint": "Puteți adăuga mai multe acte. Plătiți returul o singură dată.",
+    "addAnother": "Adăugați încă un act",
+    "documentN": "Actul {n}",
+    "returnQ": "Cum doriți să primiți actele înapoi?",
+    "returnHint": "Puteți trimite actele și direct în România, la o rudă sau la notar.",
+    "detailsQ": "Datele dumneavoastră",
+    "detailsHint": "Le folosim doar pentru această comandă.",
+    "name": "Numele complet",
+    "email": "Adresa de email",
+    "emailHint": "Aici primiți confirmarea și linkul de urmărire.",
+    "phone": "Telefon",
+    "phoneHint": "Cu prefixul țării, de exemplu +44 sau +40.",
+    "address": "Adresa de livrare",
+    "addressHint": "Stradă, număr, oraș",
+    "postcode": "Cod poștal",
+    "country": "Țara",
+    "notes": "Mesaj pentru noi (opțional)",
+    "terms": "Am citit și accept termenii și condițiile, inclusiv regulile de rambursare.",
+    "errorsTitle": "Verificați câmpurile de mai jos",
+    "errors": {
+      "name": "Scrieți numele complet",
+      "email": "Scrieți o adresă de email validă, de exemplu nume@exemplu.com",
+      "phone": "Scrieți numărul de telefon, cu prefixul țării",
+      "address": "Scrieți adresa de livrare",
+      "postcode": "Scrieți codul poștal",
+      "terms": "Bifați că acceptați termenii, ca să putem continua"
+    },
+    "reviewQ": "Verificați comanda înainte să plătiți",
+    "reviewDocs": "Actele",
+    "reviewReturn": "Returul",
+    "reviewDetails": "Datele dumneavoastră",
+    "reviewCountry": "Țara",
+    "reviewSpeed": "Viteza",
+    "reviewTranslation": "Traducere",
+    "pay": "Plătiți {amount} în siguranță",
+    "payNote": "Plata se face prin Stripe. Nu vedem și nu păstrăm datele cardului.",
+    "demoNote": "Versiune de prezentare: plata cu Stripe se conectează în etapa de construcție.",
+    "doneTitle": "Comanda {id} este plătită",
+    "doneLead": "V-am trimis confirmarea la {email}. Mai aveți un singur pas: să ne trimiteți actele.",
+    "doneSteps": "Ce trebuie să faceți acum",
+    "done1": "Descărcați foaia de comandă și puneți-o în plic, lângă acte.",
+    "done2": "Puneți în plic actele originale. Nu le capsați.",
+    "done3": "Trimiteți plicul prin Royal Mail Special Delivery la adresa de mai jos. Păstrați bonul cu numărul de urmărire.",
+    "doneAddress": "Adresa la care trimiteți actele",
+    "doneCover": "Descărcați foaia de comandă (PDF)",
+    "doneTrack": "Urmăriți comanda",
+    "doneTrackBody": "Pagina comenzii arată fiecare pas, cu data. O puteți deschide oricând din email.",
+    "doneHelp": "Aveți o întrebare despre comandă? Scrieți-ne pe WhatsApp cu numărul {id}."
+  },
+  "checker": {
+    "metaTitle": "Verificați dacă actul se poate apostila",
+    "title": "Se poate apostila actul meu?",
+    "lead": "Trei întrebări scurte. Vă spunem dacă actul merge direct la FCDO, dacă are nevoie întâi de un solicitor sau ce puteți face în loc.",
+    "start": "Începeți",
+    "q1": "Ce act aveți?",
+    "q2": "Actul a fost emis în Marea Britanie?",
+    "q2hint": "De exemplu de un oficiu de stare civilă, o instanță, o universitate sau o firmă din UK.",
+    "q3": "Ce aveți în mână?",
+    "yes": "Da",
+    "no": "Nu",
+    "unsure": "Nu știu",
+    "original": "Originalul sau o copie certificată de oficiul care l-a emis",
+    "photocopy": "O fotocopie simplă sau un document printat acasă",
+    "okTitle": "Da, {doc} se poate apostila",
+    "okBody": "Actul merge direct la FCDO. Îl verificăm când ajunge la noi, apoi îl depunem.",
+    "certTitle": "Da, după certificarea la un solicitor",
+    "certBody": "Pentru {doc}, FCDO cere întâi semnătura unui solicitor din UK. Ne ocupăm noi, costul este de {price} și se adaugă automat în comandă.",
+    "noUkTitle": "FCDO apostilează doar acte emise în Marea Britanie",
+    "noUkBody": "Actele emise în altă țară se apostilează în țara care le-a emis. Pentru actele românești, de exemplu, la prefectură sau la Camera Notarilor, în funcție de act.",
+    "copyTitle": "O fotocopie simplă nu poate fi apostilată",
+    "copyBody": "Aveți nevoie de originalul actului sau de o copie certificată nouă. Copiile certificate se comandă de la oficiul care a emis actul, de exemplu de la General Register Office pentru certificatele de naștere.",
+    "unsureTitle": "Ne uităm noi pe act",
+    "unsureBody": "Trimiteți-ne o poză cu actul pe WhatsApp și vă spunem ce se poate face, de obicei în aceeași zi.",
+    "orderCta": "Comandați cu acest act",
+    "again": "Verificați alt act"
+  },
+  "track": {
+    "metaTitle": "Urmăriți comanda",
+    "title": "Urmăriți comanda",
+    "lead": "Scrieți numărul comenzii și emailul folosit la comandă. Găsiți linkul direct și în emailul de confirmare.",
+    "number": "Numărul comenzii",
+    "numberHint": "De exemplu AP-0042",
+    "email": "Adresa de email",
+    "submit": "Vedeți comanda",
+    "demo": "Pentru prezentare, orice număr deschide comanda exemplu.",
+    "orderTitle": "Comanda {id}",
+    "placed": "Plasată pe {date}",
+    "now": "Acum",
+    "nextTitle": "Ce urmează",
+    "nextBody": "Așteptăm apostila de la FCDO. Estimăm că actele pleacă înapoi spre dumneavoastră {date}.",
+    "steps": {
+      "received": "Comandă primită",
+      "arrived": "Acte primite și verificate",
+      "submitted": "Depuse la FCDO",
+      "issued": "Apostilă emisă",
+      "sent": "Trimise înapoi",
+      "delivered": "Livrate"
+    },
+    "stepNotes": {
+      "received": "Plata a fost confirmată.",
+      "arrived": "Am primit 2 acte. Le-am verificat: totul este în regulă.",
+      "submitted": "Actele sunt la FCDO, cu serviciul normal.",
+      "issued": "Vă trimitem pe email o copie scanată a actului apostilat.",
+      "sent": "Primiți numărul de urmărire Royal Mail sau DHL.",
+      "delivered": "Actele au ajuns la dumneavoastră."
+    },
+    "done": "Făcut",
+    "current": "În lucru",
+    "upcoming": "Urmează",
+    "items": "Actele din comandă",
+    "returnTo": "Se trimit la",
+    "share": "Puteți trimite acest link unei rude, ca să vadă și ea unde este comanda.",
+    "copyLink": "Copiați linkul",
+    "copied": "Linkul a fost copiat",
+    "log": "Istoric",
+    "help": "Aveți o întrebare despre comandă?",
+    "helpBody": "Scrieți-ne pe WhatsApp cu numărul comenzii. Vă răspunde un om, în programul {hours}."
+  },
+  "pricesPage": {
+    "metaTitle": "Prețuri",
+    "title": "Prețuri",
+    "lead": "Prețul pe act include taxa FCDO, serviciul nostru și TVA. Returul se plătește o singură dată pe comandă.",
+    "whereTitle": "Unde merg banii",
+    "whereBody": "Exemplu pentru un act cu serviciul normal. Taxa FCDO o plătim noi către FCDO, în numele dumneavoastră.",
+    "extrasTitle": "Servicii adăugate",
+    "extrasCert": "Certificare la solicitor",
+    "extrasCertNote": "Adăugată automat pentru actele care au nevoie de ea, de exemplu diplome sau procuri.",
+    "extrasTranslation": "Traducere autorizată",
+    "extrasTranslationNote": "Preț fix pentru certificatele de naștere, căsătorie și deces. Pentru alte acte, prețul pe WhatsApp.",
+    "returnsTitle": "Returul",
+    "refundTitle": "Dacă actul nu poate fi apostilat",
+    "refundBody": "Verificăm fiecare act înainte să îl depunem. Dacă nu poate fi apostilat, vă returnăm taxa FCDO și partea din serviciu care nu s-a făcut. Dacă FCDO respinge un act deja depus, taxa FCDO nu se mai poate recupera, pentru că FCDO nu o returnează.",
+    "calcTitle": "Calculați prețul pentru actul dumneavoastră"
+  },
+  "notFound": {
+    "title": "Această pagină nu există",
+    "lead": "Linkul poate fi vechi sau greșit scris. Dacă aveți o comandă la noi, aceasta nu este afectată.",
+    "home": "Mergeți la prima pagină",
+    "track": "Urmăriți o comandă"
+  },
+  "legal": {
+    "draft": "Variantă de lucru. Textul va fi verificat înainte de lansarea site-ului.",
+    "updated": "Ultima actualizare: {date}",
+    "terms": {
+      "title": "Termeni și condiții",
+      "lead": "Regulile serviciului nostru, pe înțelesul tuturor.",
+      "sections": [
+        {
+          "h": "Cine suntem",
+          "p": "Serviciul este oferit de *company*, număr de firmă *number*, *address*. Nu suntem o instituție a statului. Trimitem actele la FCDO (Foreign, Commonwealth & Development Office) în numele dumneavoastră. Puteți aplica și direct la FCDO, pe gov.uk."
+        },
+        {
+          "h": "Ce facem",
+          "p": "Verificăm actul, îl depunem la FCDO pentru apostilă și vi-l trimitem înapoi. Doar FCDO decide dacă emite apostila. Noi nu putem emite apostile."
+        },
+        {
+          "h": "Prețuri și plată",
+          "p": "Prețul pe care îl vedeți înainte să plătiți este prețul întreg. Include taxa FCDO, serviciul nostru, TVA și livrarea înapoi pe care ați ales-o. Plătiți cu cardul prin Stripe. Noi nu vedem și nu păstrăm datele cardului."
+        },
+        {
+          "h": "Termene",
+          "p": "Datele afișate sunt estimări, pe baza termenelor FCDO și ale curierilor. Facem tot ce putem să le respectăm, dar întârzierile de la FCDO sau de la curier nu depind de noi."
+        },
+        {
+          "h": "Dacă un act nu poate fi apostilat",
+          "p": "Dacă observăm o problemă înainte să depunem actul, vă sunăm și vă returnăm toată suma, mai puțin costul trimiterii actului înapoi. Dacă FCDO respinge actul, FCDO își păstrează taxa. Noi vă returnăm taxa serviciului nostru."
+        },
+        {
+          "h": "Anularea comenzii",
+          "p": "Puteți anula oricând înainte să depunem actul la FCDO. Vă returnăm toată suma, mai puțin costul trimiterii actului înapoi, dacă l-am primit deja. După ce actul a ajuns la FCDO, comanda nu mai poate fi anulată."
+        },
+        {
+          "h": "Trimiterea actelor",
+          "p": "Vă rugăm să trimiteți actele prin poștă cu urmărire, de exemplu Royal Mail Special Delivery. Răspundem de acte din momentul în care ajung la noi până când le predăm curierului pentru întoarcere."
+        },
+        {
+          "h": "Reclamații",
+          "p": "Dacă ceva nu a mers bine, scrieți-ne la adresa de email de mai jos. Răspundem în cel mult două zile lucrătoare."
+        },
+        {
+          "h": "Legea aplicabilă",
+          "p": "Acești termeni se supun legii din Anglia și Țara Galilor."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Confidențialitate",
+      "lead": "Ce date personale păstrăm, de ce și cât timp.",
+      "sections": [
+        {
+          "h": "Cine răspunde de datele dumneavoastră",
+          "p": "*company*, număr de firmă *number*, *address*, este operatorul datelor. Suntem înregistrați la ICO (Information Commissioner's Office) cu numărul *ico*."
+        },
+        {
+          "h": "Ce date colectăm",
+          "p": "Numele, adresa de email, telefonul și adresa de livrare, detaliile actelor din comandă și, când este nevoie, copii ale acestor acte. Plățile sunt procesate de Stripe, așa că noi nu primim numărul cardului."
+        },
+        {
+          "h": "De ce le folosim",
+          "p": "Ca să vă onorăm comanda, să vă ținem la curent, să vă răspundem la întrebări și să păstrăm evidența contabilă cerută de lege. Nu trimitem mesaje publicitare și nu vindem datele dumneavoastră."
+        },
+        {
+          "h": "Cui le transmitem",
+          "p": "Doar celor care ne ajută să vă onorăm comanda: FCDO, Stripe pentru plăți, Royal Mail sau DHL pentru livrare, furnizorul nostru de email și, când comanda o cere, un solicitor, un notar sau un traducător."
+        },
+        {
+          "h": "Cât timp le păstrăm",
+          "p": "Evidența comenzilor și cea contabilă, șase ani, cum cere legea. Copiile actelor, *period* după finalizarea comenzii, apoi le ștergem."
+        },
+        {
+          "h": "Drepturile dumneavoastră",
+          "p": "Puteți cere să vedeți datele pe care le avem despre dumneavoastră, să le corectăm sau să le ștergem. Scrieți-ne la adresa de email de mai jos. Dacă nu sunteți mulțumit de răspuns, puteți face o plângere la ICO, pe ico.org.uk."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookies",
+      "lead": "Folosim cât mai puține cookies.",
+      "sections": [
+        {
+          "h": "Ce cookies folosim",
+          "p": "Un singur cookie, care ține minte limba aleasă. Nu vă urmărește și este necesar pentru funcționarea site-ului, așa că nu cerem acordul."
+        },
+        {
+          "h": "Când plătiți",
+          "p": "Pagina de plată este a Stripe, care folosește propriile cookies pentru prevenirea fraudei. Le găsiți descrise în politica de confidențialitate Stripe."
+        },
+        {
+          "h": "Ce nu folosim",
+          "p": "Nu folosim cookies de analiză, de publicitate sau de urmărire. Dacă vom adăuga vreodată, vă vom cere mai întâi acordul."
+        }
+      ]
+    }
+  }
+}

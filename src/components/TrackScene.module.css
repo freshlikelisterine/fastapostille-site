@@ -1,0 +1,192 @@
+.scene {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+
+/* order page miniature */
+.card {
+  display: grid;
+  gap: 22px;
+  padding: 24px;
+  background: var(--paper);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.order {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.now {
+  display: grid;
+  gap: 2px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--tint);
+}
+.nowLabel {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.nowTitle {
+  font-size: 1.55rem;
+  font-weight: 330;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.nowNext {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* horizontal step line: the circle diagram from the presale documents */
+.progress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.progress li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.progress li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: calc(-50% + 10px);
+  right: calc(50% + 10px);
+  height: 2px;
+  background: var(--line);
+}
+.progress li:first-child::before {
+  display: none;
+}
+.progress li.done::before,
+.progress li.current::before {
+  background: var(--ink);
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  border: 2px solid #cfc9cc;
+  background: var(--paper);
+  position: relative;
+  z-index: 1;
+}
+.done .dot {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.current .dot {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.current .dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.upcoming .label {
+  color: var(--muted);
+  font-weight: 400;
+}
+.current .label {
+  color: var(--accent);
+}
+.date {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: -4px;
+}
+
+/* the email that arrives at each step */
+.notif {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: rgb(255 255 255 / 0.92);
+  /* unprefixed only: the css build adds the -webkit- copy itself (writing both makes it drop this one) */
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  box-shadow: 0 2px 4px rgb(28 26 29 / 0.05), 0 18px 40px rgb(28 26 29 / 0.14);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.notifIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--accent);
+}
+.notifText {
+  display: grid;
+  gap: 1px;
+}
+.notifText strong {
+  font-weight: 600;
+}
+.notifText > span:last-child {
+  color: var(--muted);
+}
+.notifMeta {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+
+/* desktop: the email floats over the card */
+@media (min-width: 720px) {
+  .scene {
+    display: block;
+    padding: 72px 0 0 40px;
+  }
+  .notif {
+    position: absolute;
+    top: 0;
+    right: -12px;
+    width: min(360px, 82%);
+    z-index: 2;
+  }
+  .card {
+    padding: 28px;
+  }
+}
+
+
+/* phones: six labels do not fit, the "now" box already names the current step */
+@media (max-width: 539px) {
+  .label,
+  .date {
+    display: none;
+  }
+  .progress li {
+    gap: 0;
+  }
+}

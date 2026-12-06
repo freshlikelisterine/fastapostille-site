@@ -1,0 +1,13 @@
+.page {
+  padding-block: clamp(40px, 6vw, 80px) clamp(64px, 8vw, 112px);
+  min-height: 70vh;
+}
+.head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  max-width: 44em;
+}
+.narrow {
+  max-width: 860px;
+}

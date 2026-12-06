@@ -1,0 +1,430 @@
+{
+  "meta": {
+    "title": "FastApostille · Apostilles for UK documents",
+    "description": "We check your document, submit it to the FCDO and send it back to you. Order online, see the full price before you pay and track every step."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Home",
+    "prices": "Prices",
+    "how": "How it works",
+    "check": "Check your document",
+    "track": "Track an order",
+    "order": "Order",
+    "menu": "Menu",
+    "switchTo": "Română",
+    "switchLabel": "Change language to Romanian"
+  },
+  "whatsapp": {
+    "short": "WhatsApp",
+    "prefill": "Hello! I would like to check whether a document can be apostilled.",
+    "photo": "Send us a photo of your document on WhatsApp"
+  },
+  "lines": {
+    "fcdo": "FCDO fee",
+    "service": "Our service, incl. VAT",
+    "certification": "Solicitor certification",
+    "translation": "Certified translation",
+    "return": "Return delivery",
+    "total": "Total",
+    "includes": "Includes the FCDO fee and VAT."
+  },
+  "footer": {
+    "disclaimer": "We are not a government body. We submit your documents to the FCDO on your behalf.",
+    "direct": "You can also apply directly on gov.uk.",
+    "companyLine": "{company} · Company number {number} · ICO registration: {ico}",
+    "contact": "Contact",
+    "service": "Service",
+    "legal": "Legal",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "faq": "Questions and answers",
+    "demo": "Preview version. Prices and company details will be filled in once confirmed."
+  },
+  "home": {
+    "title": "Apostilles for UK documents, without the guesswork.",
+    "lead": "We check your document, submit it to the FCDO and send it back to you. See the full price before you pay, and know where your document is every day.",
+    "ctaOrder": "Start your order",
+    "ctaCheck": "Not sure your document can be apostilled?",
+    "figures": {
+      "f1": "FCDO fee, included in the price you see",
+      "f2": "working days it can take if you post it to the FCDO yourself",
+      "f3": "from order to delivery, with people who answer in Romanian or English"
+    },
+    "whatTitle": "What an apostille is",
+    "whatBody": "An apostille is a certificate the FCDO (the UK Foreign Office) attaches to a UK document. It makes the document valid in the countries that signed the Hague Convention, including Romania. Without it, a town hall, notary or consulate abroad may refuse your document.",
+    "howTitle": "How it works",
+    "howLead": "From your order to the document arriving back with you. Every step shows on your order page, with its date.",
+    "steps": {
+      "s1t": "Order online",
+      "s1b": "Choose the document, country and speed. See the price and estimated date, then pay by card, Apple Pay or Google Pay.",
+      "s2t": "Post your document",
+      "s2b": "Put the document and your order sheet in an envelope and send it by Royal Mail Special Delivery.",
+      "s3t": "We check and submit it",
+      "s3b": "A person on our team checks the document. If it needs solicitor certification, we arrange it. Then we submit it to the FCDO.",
+      "s4t": "You get it back",
+      "s4b": "We send the apostilled document back with a tracking number, and email you a scan."
+    },
+    "pricesTitle": "The full price, up front",
+    "pricesLead": "Prices include the FCDO fee and VAT. Return delivery is added once, depending on how you want the document back.",
+    "perDocument": "per document",
+    "pricesMore": "All prices",
+    "sameDay": "Same day",
+    "sameDayBody": "Only with FCDO approval. Message us and we will tell you if it is possible.",
+    "sameDayCta": "Ask on WhatsApp",
+    "docsTitle": "Documents we apostille",
+    "docsLead": "The FCDO only apostilles documents issued in the UK. Some go straight to the FCDO, others need a solicitor to certify them first. The order form adds certification to the price for you.",
+    "docsDirect": "Go straight to the FCDO",
+    "docsCertified": "Need solicitor certification first",
+    "docsMissing": "Your document is not on the list?",
+    "trackTitle": "Always know where your document is",
+    "trackLead": "The FCDO offers no tracking. We do: a private link and an email at every step.",
+    "trackCta": "See an example order",
+    "translateTitle": "Apostille and translation in one order",
+    "translateBody": "For birth, marriage and death certificates, add a certified Romanian translation at a fixed price. You get the apostilled document and the translation together.",
+    "peopleTitle": "Every document is checked by a person",
+    "peopleBody": "Before your document goes to the FCDO, we check it by hand, line by line. If anything is wrong, we call you before, not after.",
+    "personRole1": "Founder, checks every order",
+    "faqTitle": "Questions and answers",
+    "faq": {
+      "q1": "Do I need to send the original?",
+      "a1": "Yes. For certificates, police records and court documents, send the original or a certified copy from the office that issued it. A plain photocopy cannot be apostilled.",
+      "q2": "What if my document cannot be apostilled?",
+      "a2": "We check it before submitting it. If it cannot be apostilled, we call you, explain your options and refund the part of the service not carried out. The FCDO does not refund its fee for a document it rejects, which is why we check first.",
+      "q3": "Can you apostille a Romanian document?",
+      "a3": "No. The FCDO only apostilles documents issued in the UK. Romanian documents are apostilled in Romania, for example at the prefecture or the Chamber of Notaries, depending on the document.",
+      "q4": "How long does it take?",
+      "a4": "Standard service takes 3–5 working days from when we receive your document, plus return delivery. With next-day service, it goes back the working day after it arrives. You see the estimated date before you pay.",
+      "q5": "Can you send the document straight to Romania?",
+      "a5": "Yes. Choose DHL international for the return and enter the address in Romania, yours or a relative's.",
+      "q6": "Can I apostille several documents in one order?",
+      "a6": "Yes. Add as many documents as you need, each with its own country, speed and translation. You pay for return delivery once."
+    },
+    "contactTitle": "Have a question? Message us.",
+    "contactLead": "Send us a photo of your document on WhatsApp and we will tell you whether it can be apostilled, what it costs and how long it takes.",
+    "whatImageAlt": "A document on a white desk with the apostille attached at the corner by a ribbon, next to a blue pen.",
+    "howImageAlt": "Hands putting a document and the order sheet into a white envelope on a white table.",
+    "peopleImageAlt": "Hands checking a document line by line with a blue pen.",
+    "translateImageAlt": "A document and its translation side by side, held with blue paperclips.",
+    "contactImageAlt": "Hands taking the apostilled document out of its envelope, back at home.",
+    "trackScene": {
+      "order": "Order AP-0042",
+      "now": "Now",
+      "nowTitle": "Submitted to the FCDO",
+      "nowNext": "Going back to you on Tuesday, 8 December.",
+      "s1": "Received",
+      "s2": "Checked",
+      "s3": "At FCDO",
+      "s4": "Apostilled",
+      "s5": "Sent",
+      "s6": "Delivered",
+      "d1": "1 Dec",
+      "d2": "2 Dec",
+      "d3": "3 Dec",
+      "notifFrom": "FastApostille",
+      "notifTime": "now",
+      "notifTitle": "Your documents are at the FCDO",
+      "notifBody": "We will write again when the apostille is ready."
+    },
+    "docsDirectNote": "Base price, nothing extra.",
+    "docsCertifiedNote": "Certification ({price}) is added to the price automatically.",
+    "reviews": {
+      "title": "What our customers say",
+      "lead": "Real reviews, left on Google by people who used the service.",
+      "summary": "{rating} on Google · {count} reviews",
+      "stars": "5 out of 5 stars"
+    }
+  },
+  "calc": {
+    "title": "Work out your price",
+    "document": "Document",
+    "speed": "Speed",
+    "translation": "Add a certified Romanian translation",
+    "return": "How you get it back",
+    "certNote": "This document needs solicitor certification first. We arrange it, and the cost is included below.",
+    "backBy": "Back with you by {date}",
+    "backByNote": "if you post it today",
+    "collectFrom": "Ready to collect {date}",
+    "continue": "Continue with this document"
+  },
+  "order": {
+    "title": "New order",
+    "metaTitle": "Order your apostille online",
+    "stages": {
+      "docs": "Documents",
+      "delivery": "Delivery",
+      "details": "Your details",
+      "pay": "Payment"
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "change": "Change",
+    "remove": "Remove",
+    "summary": "Your order",
+    "showSummary": "Show details",
+    "hideSummary": "Hide details",
+    "empty": "The price appears once you choose a document.",
+    "documentQ": "Which document do you want apostilled?",
+    "documentHint": "Choose the document as it is, not what you want to use it for.",
+    "documentSearch": "Search documents",
+    "documentNone": "We cannot find that document in the list.",
+    "documentMissing": "Not on the list? Send us a photo on WhatsApp.",
+    "certTitle": "This document needs solicitor certification first",
+    "certBody": "The FCDO only apostilles the signature of a UK official. For a {doc}, a UK solicitor first certifies the copy or signature. We arrange this for you. The cost ({price}) is added to your price.",
+    "countryQ": "Which country will you use the document in?",
+    "countryHint": "Some countries do not accept apostilles and require embassy legalisation.",
+    "countryOther": "Another country",
+    "embassyTitle": "{country} does not accept apostilles",
+    "embassyBody": "Your document also needs legalising at the country's embassy. Price and timing depend on the embassy, so we will send you a personal quote on WhatsApp, usually the same day.",
+    "embassyCta": "Ask for a quote on WhatsApp",
+    "embassyBack": "Choose another country",
+    "otherTitle": "Tell us the country on WhatsApp",
+    "otherBody": "We will check whether the country accepts apostilles and reply with an exact price.",
+    "speedQ": "How quickly do you need it?",
+    "speedHint": "Timing starts on the day your document reaches us.",
+    "nextdayCutoff": "Cutoff: your document must reach us by 10:30.",
+    "sameDayTitle": "Need it today?",
+    "sameDayBody": "Same-day service needs FCDO approval. Call or message us.",
+    "translationQ": "Would you like a certified translation as well?",
+    "translationHint": "Done by a certified translator, at a fixed price. You get it together with the apostilled document.",
+    "translationNone": "No, just the apostille",
+    "translationRo": "Yes, into Romanian",
+    "translationEn": "Yes, into English",
+    "translationOther": "For this document, the translation price depends on length. We will send you a price on WhatsApp after you order.",
+    "basketQ": "Documents in your order",
+    "basketHint": "You can add more documents. You pay for return delivery once.",
+    "addAnother": "Add another document",
+    "documentN": "Document {n}",
+    "returnQ": "How would you like your documents back?",
+    "returnHint": "You can also send them straight to Romania, to a relative or a notary.",
+    "detailsQ": "Your details",
+    "detailsHint": "We only use them for this order.",
+    "name": "Full name",
+    "email": "Email address",
+    "emailHint": "We send your confirmation and tracking link here.",
+    "phone": "Phone",
+    "phoneHint": "With the country code, for example +44 or +40.",
+    "address": "Delivery address",
+    "addressHint": "Street, number, town",
+    "postcode": "Postcode",
+    "country": "Country",
+    "notes": "Message for us (optional)",
+    "terms": "I have read and accept the terms and conditions, including the refund rules.",
+    "errorsTitle": "Please check the fields below",
+    "errors": {
+      "name": "Enter your full name",
+      "email": "Enter a valid email address, like name@example.com",
+      "phone": "Enter your phone number with the country code",
+      "address": "Enter your delivery address",
+      "postcode": "Enter your postcode",
+      "terms": "Tick the box to accept the terms so we can continue"
+    },
+    "reviewQ": "Check your order before you pay",
+    "reviewDocs": "Documents",
+    "reviewReturn": "Return delivery",
+    "reviewDetails": "Your details",
+    "reviewCountry": "Country",
+    "reviewSpeed": "Speed",
+    "reviewTranslation": "Translation",
+    "pay": "Pay {amount} securely",
+    "payNote": "Payment is handled by Stripe. We never see or store your card details.",
+    "demoNote": "Preview version: Stripe payment is connected during the build.",
+    "doneTitle": "Order {id} is paid",
+    "doneLead": "We have emailed your confirmation to {email}. One step left: post us your documents.",
+    "doneSteps": "What to do now",
+    "done1": "Download your order sheet and put it in the envelope with your documents.",
+    "done2": "Put the original documents in the envelope. Do not staple them.",
+    "done3": "Post the envelope by Royal Mail Special Delivery to the address below. Keep the receipt with the tracking number.",
+    "doneAddress": "Where to send your documents",
+    "doneCover": "Download order sheet (PDF)",
+    "doneTrack": "Track your order",
+    "doneTrackBody": "Your order page shows every step, with dates. You can open it any time from your email.",
+    "doneHelp": "Question about your order? Message us on WhatsApp with order number {id}."
+  },
+  "checker": {
+    "metaTitle": "Check whether your document can be apostilled",
+    "title": "Can my document be apostilled?",
+    "lead": "Three short questions. We will tell you whether your document goes straight to the FCDO, needs a solicitor first, or what to do instead.",
+    "start": "Start",
+    "q1": "Which document do you have?",
+    "q2": "Was the document issued in the UK?",
+    "q2hint": "For example by a UK register office, court, university or company.",
+    "q3": "What do you have in hand?",
+    "yes": "Yes",
+    "no": "No",
+    "unsure": "I am not sure",
+    "original": "The original, or a certified copy from the office that issued it",
+    "photocopy": "A plain photocopy or a document printed at home",
+    "okTitle": "Yes, your {doc} can be apostilled",
+    "okBody": "It goes straight to the FCDO. We check it when it arrives, then submit it.",
+    "certTitle": "Yes, after solicitor certification",
+    "certBody": "For a {doc}, the FCDO first needs a UK solicitor's signature. We arrange it for {price}, added to your order automatically.",
+    "noUkTitle": "The FCDO only apostilles documents issued in the UK",
+    "noUkBody": "Documents from other countries are apostilled in the country that issued them. Romanian documents, for example, at the prefecture or the Chamber of Notaries, depending on the document.",
+    "copyTitle": "A plain photocopy cannot be apostilled",
+    "copyBody": "You need the original or a new certified copy. Certified copies are ordered from the office that issued the document, for example the General Register Office for birth certificates.",
+    "unsureTitle": "Let us take a look",
+    "unsureBody": "Send us a photo of the document on WhatsApp and we will tell you what can be done, usually the same day.",
+    "orderCta": "Order with this document",
+    "again": "Check another document"
+  },
+  "track": {
+    "metaTitle": "Track an order",
+    "title": "Track an order",
+    "lead": "Enter your order number and the email you ordered with. The direct link is also in your confirmation email.",
+    "number": "Order number",
+    "numberHint": "For example AP-0042",
+    "email": "Email address",
+    "submit": "View order",
+    "demo": "For this preview, any number opens the example order.",
+    "orderTitle": "Order {id}",
+    "placed": "Placed on {date}",
+    "now": "Now",
+    "nextTitle": "What happens next",
+    "nextBody": "We are waiting for the apostille from the FCDO. We expect your documents to go back to you on {date}.",
+    "steps": {
+      "received": "Order received",
+      "arrived": "Documents received and checked",
+      "submitted": "Submitted to the FCDO",
+      "issued": "Apostille issued",
+      "sent": "Sent back",
+      "delivered": "Delivered"
+    },
+    "stepNotes": {
+      "received": "Payment confirmed.",
+      "arrived": "We received 2 documents and checked them: everything is in order.",
+      "submitted": "Your documents are with the FCDO, standard service.",
+      "issued": "We will email you a scan of the apostilled document.",
+      "sent": "You get the Royal Mail or DHL tracking number.",
+      "delivered": "Your documents have arrived."
+    },
+    "done": "Done",
+    "current": "In progress",
+    "upcoming": "Next",
+    "items": "Documents in this order",
+    "returnTo": "Returning to",
+    "share": "You can send this link to a relative so they can see where the order is too.",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "log": "History",
+    "help": "Question about your order?",
+    "helpBody": "Message us on WhatsApp with your order number. A person replies, {hours}."
+  },
+  "pricesPage": {
+    "metaTitle": "Prices",
+    "title": "Prices",
+    "lead": "The price per document includes the FCDO fee, our service and VAT. Return delivery is paid once per order.",
+    "whereTitle": "Where your money goes",
+    "whereBody": "Example for one document, standard service. We pay the FCDO fee to the FCDO on your behalf.",
+    "extrasTitle": "Add-ons",
+    "extrasCert": "Solicitor certification",
+    "extrasCertNote": "Added automatically for documents that need it, such as degrees or powers of attorney.",
+    "extrasTranslation": "Certified translation",
+    "extrasTranslationNote": "Fixed price for birth, marriage and death certificates. For other documents, price on WhatsApp.",
+    "returnsTitle": "Return delivery",
+    "refundTitle": "If your document cannot be apostilled",
+    "refundBody": "We check every document before we submit it. If it cannot be apostilled, we refund the FCDO fee and the part of our service not carried out. If the FCDO rejects a document already submitted, the FCDO fee cannot be recovered, because the FCDO does not refund it.",
+    "calcTitle": "Work out the price for your document"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "lead": "The link may be old or mistyped. If you have an order with us, it is not affected.",
+    "home": "Go to the home page",
+    "track": "Track an order"
+  },
+  "legal": {
+    "draft": "Draft for review. This text will be checked before the site goes live.",
+    "updated": "Last updated: {date}",
+    "terms": {
+      "title": "Terms and conditions",
+      "lead": "The rules for using our service, in plain words.",
+      "sections": [
+        {
+          "h": "Who we are",
+          "p": "This service is run by *company*, company number *number*, *address*. We are not a government body. We submit your documents to the FCDO (Foreign, Commonwealth & Development Office) on your behalf. You can also apply to the FCDO directly on gov.uk."
+        },
+        {
+          "h": "What we do",
+          "p": "We check your document, submit it to the FCDO for an apostille and send it back to you. The FCDO alone decides whether it issues an apostille. We cannot issue one ourselves."
+        },
+        {
+          "h": "Prices and payment",
+          "p": "The price you see before you pay is the full price. It includes the FCDO fee, our service fee, VAT and the return delivery you chose. You pay by card through Stripe. We never see or store your card details."
+        },
+        {
+          "h": "Timings",
+          "p": "The dates we show are estimates based on FCDO timings and courier times. We do everything we can to meet them, but delays at the FCDO or with the courier are outside our control."
+        },
+        {
+          "h": "If a document cannot be apostilled",
+          "p": "If we find a problem before we submit your document, we call you and refund the full amount, minus the cost of returning the document to you. If the FCDO rejects a document, the FCDO keeps its fee. We refund our service fee."
+        },
+        {
+          "h": "Cancelling an order",
+          "p": "You can cancel at any time before we submit your document to the FCDO. We refund the full amount, minus the cost of returning the document if we have already received it. Once a document is with the FCDO, the order cannot be cancelled."
+        },
+        {
+          "h": "Sending us your documents",
+          "p": "Please send your documents by tracked post, such as Royal Mail Special Delivery. We are responsible for your documents from the moment they reach us until we hand them to the courier for return."
+        },
+        {
+          "h": "Complaints",
+          "p": "If something went wrong, write to us at the email address below. We reply within two working days."
+        },
+        {
+          "h": "Law",
+          "p": "These terms are governed by the law of England and Wales."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy",
+      "lead": "What personal data we keep, why, and for how long.",
+      "sections": [
+        {
+          "h": "Who is responsible for your data",
+          "p": "*company*, company number *number*, *address*, is the data controller. We are registered with the ICO (Information Commissioner's Office) under number *ico*."
+        },
+        {
+          "h": "What we collect",
+          "p": "Your name, email address, phone number and delivery address, the details of the documents in your order and, when needed, copies of those documents. Payments are handled by Stripe, so we never receive your card number."
+        },
+        {
+          "h": "Why we use it",
+          "p": "To carry out your order, to keep you informed about it, to answer your questions and to keep the accounting records the law requires. We do not send marketing messages and we do not sell your data."
+        },
+        {
+          "h": "Who we share it with",
+          "p": "Only with those who help us carry out your order: the FCDO, Stripe for payments, Royal Mail or DHL for delivery, our email provider and, when your order needs it, a solicitor, notary or translator."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "Order and accounting records for six years, as the law requires. Copies of your documents for *period* after your order is complete, then we delete them."
+        },
+        {
+          "h": "Your rights",
+          "p": "You can ask to see the data we hold about you, to correct it or to delete it. Write to us at the email address below. If you are not happy with our answer, you can complain to the ICO at ico.org.uk."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookies",
+      "lead": "We use as few cookies as possible.",
+      "sections": [
+        {
+          "h": "Cookies we use",
+          "p": "One cookie that remembers the language you chose. It does not track you and it is needed for the site to work, so we do not ask for consent."
+        },
+        {
+          "h": "When you pay",
+          "p": "The payment page is run by Stripe, which sets its own cookies to prevent fraud. You can read about them in Stripe's privacy policy."
+        },
+        {
+          "h": "What we do not use",
+          "p": "No analytics, no advertising and no tracking cookies. If we ever add any, we will ask for your consent first."
+        }
+      ]
+    }
+  }
+}

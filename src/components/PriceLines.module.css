@@ -1,0 +1,39 @@
+.lines {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 14px;
+  padding-top: 14px;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.total span {
+  font-weight: 500;
+}
+.total strong {
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.includes {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

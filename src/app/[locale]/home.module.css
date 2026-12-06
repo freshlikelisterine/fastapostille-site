@@ -1,0 +1,394 @@
+.hero {
+  padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 112px);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, var(--accent-soft), transparent 60%),
+    var(--paper);
+}
+.heroGrid {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+.heroText {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.heroCtas {
+  display: grid;
+  gap: 8px;
+}
+.heroCtas :global(.btn-quiet) {
+  justify-self: center;
+}
+
+.figuresBand {
+  padding-block: 48px;
+}
+.figures {
+  display: grid;
+  gap: 32px;
+}
+.figures div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.figures strong {
+  font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.6rem);
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.figures span {
+  color: var(--muted);
+  max-width: 22em;
+}
+
+.split {
+  display: grid;
+  gap: 20px;
+}
+.bigText {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.5;
+  font-weight: 330;
+  letter-spacing: -0.01em;
+}
+
+.what {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.whatText {
+  display: grid;
+  gap: 20px;
+}
+/* photo melts into the text: only the edge facing the text fades (top on mobile, left on desktop) */
+.photo {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+}
+
+.howHead {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.howSection {
+  padding-top: 0;
+}
+.sectionHead {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+  max-width: 46em;
+}
+
+.priceCards {
+  display: grid;
+  gap: 16px;
+}
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.priceCard :global(.btn) {
+  margin-top: auto;
+  align-self: stretch;
+}
+.priceCardQuiet {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.price {
+  font-size: 2.6rem;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.price span {
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.more {
+  margin-top: 24px;
+}
+
+.reviews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.review blockquote {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.reviewer {
+  margin-top: auto;
+  display: grid;
+  font-size: 0.95rem;
+}
+.stars {
+  display: flex;
+  gap: 2px;
+}
+.stars svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--accent);
+}
+
+.docCols {
+  display: grid;
+  gap: 16px;
+}
+.docPanel {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 22px;
+  background: var(--tint);
+}
+.docPanelHead {
+  display: grid;
+  gap: 4px;
+}
+/* each document is a real, tappable pill: arrow always visible, works without hover */
+.docList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.docList a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgb(28 26 29 / 0.05);
+  text-decoration: none;
+  font-size: 0.97rem;
+  line-height: 1.25;
+  transition: box-shadow 0.15s ease, color 0.15s ease;
+}
+.docList a :global(.arrow) {
+  color: var(--accent);
+}
+.docList a:hover {
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 2px 6px rgb(28 26 29 / 0.08);
+  color: var(--accent-strong);
+}
+.docList a:active {
+  background: var(--accent-soft);
+}
+.missing {
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.trackGrid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.trackCta {
+  margin-top: 8px;
+}
+.trackCard {
+  padding: 28px;
+  background: var(--paper);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.trackId {
+  font-weight: 500;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.twoUp {
+  display: grid;
+  gap: 56px;
+}
+.twoUp h2 {
+  margin-bottom: 16px;
+}
+.bodyText {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 34em;
+}
+.people {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.people li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.people li > span:last-child {
+  display: grid;
+}
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 99px;
+  background: var(--tint);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.faqGrid {
+  display: grid;
+  gap: 32px;
+}
+.faq details {
+  background: var(--tint);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+}
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 56px 20px 22px;
+  font-weight: 500;
+  position: relative;
+  min-height: 44px;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--muted);
+}
+.faq details[open] summary::after {
+  content: "−";
+}
+.faq details p {
+  padding: 0 22px 22px;
+  color: var(--muted);
+  max-width: 44em;
+}
+
+.contact {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+@media (min-width: 720px) {
+  .figures {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .twoUp {
+    grid-template-columns: 1fr 1fr;
+  }
+  .docCols {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .docList {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .docList a {
+    display: inline-flex;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 16px 10px 18px;
+    border-radius: 999px;
+  }
+}
+
+@media (min-width: 960px) {
+  .heroGrid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+  /* the headline stays in view while the calculator scrolls */
+  .heroText {
+    position: sticky;
+    top: calc(var(--header-h) + 48px);
+    padding-top: 40px;
+  }
+  .split {
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+  .what {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 24px;
+  }
+  .howHead {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+  }
+  .howHead .photoLeft {
+    order: -1;
+  }
+  .photo {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 50%);
+    mask-image: linear-gradient(to right, transparent 0, #000 50%);
+  }
+  /* image on the left: the right edge meets the text */
+  .photo.photoLeft {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 50%);
+    mask-image: linear-gradient(to left, transparent 0, #000 50%);
+  }
+  .priceCards,
+  .reviews {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .trackGrid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 64px;
+  }
+  .faqGrid {
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+}

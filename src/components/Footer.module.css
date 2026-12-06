@@ -1,0 +1,81 @@
+.footer {
+  background: var(--ink);
+  color: #d9d4d7;
+  padding-block: 64px 40px;
+  font-size: 0.95rem;
+}
+.footer a {
+  color: #fff;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.disclaimer {
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #fff;
+  max-width: 30em;
+  margin-bottom: 56px;
+}
+.disclaimer a {
+  color: #bdb6ba;
+  text-decoration: underline;
+  text-decoration-color: #6a6268;
+  text-underline-offset: 4px;
+}
+
+.grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(2, 1fr);
+}
+.brand {
+  grid-column: 1 / -1;
+  color: #fff;
+}
+.h {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #9d9599;
+  margin-bottom: 12px;
+}
+.grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.grid li a {
+  display: inline-block;
+  padding-block: 6px;
+}
+.plain {
+  color: #9d9599;
+  padding-block: 6px;
+}
+
+.company {
+  margin-top: 56px;
+  color: #9d9599;
+  font-size: 0.88rem;
+}
+.demo {
+  margin-top: 16px;
+  color: #7d757a;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 800px) {
+  .grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+  .brand {
+    grid-column: auto;
+  }
+}
