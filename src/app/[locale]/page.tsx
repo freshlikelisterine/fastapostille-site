@@ -10,6 +10,7 @@ import { TrackScene } from "@/components/TrackScene";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import styles from "./home.module.css";
 import { Arrow } from "@/components/Arrow";
+import { asset } from "@/lib/asset";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale: l } = await params;
@@ -71,7 +72,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <Image
             className={styles.photo}
-            src="/images/apostila.webp"
+            src={asset("/images/apostila.webp")}
             alt={t("whatImageAlt")}
             width={2000}
             height={1253}
@@ -90,7 +91,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <Image
               className={`${styles.photo} ${styles.photoLeft}`}
-              src="/images/plic.webp"
+              src={asset("/images/plic.webp")}
               alt={t("howImageAlt")}
               width={2000}
               height={1022}
@@ -213,7 +214,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <Image
             className={styles.photo}
-            src="/images/traducere.webp"
+            src={asset("/images/traducere.webp")}
             alt={t("translateImageAlt")}
             width={2000}
             height={1376}
@@ -242,7 +243,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <Image
             className={`${styles.photo} ${styles.photoLeft}`}
-            src="/images/verificare.webp"
+            src={asset("/images/verificare.webp")}
             alt={t("peopleImageAlt")}
             width={2000}
             height={1163}
@@ -316,7 +317,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <Image
             className={styles.photo}
-            src="/images/livrare.webp"
+            src={asset("/images/livrare.webp")}
             alt={t("contactImageAlt")}
             width={2000}
             height={1295}

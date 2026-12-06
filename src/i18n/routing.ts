@@ -5,15 +5,16 @@ export const routing = defineRouting({
   defaultLocale: "ro",
   // no automatic redirect by browser language: the visitor chooses
   localeDetection: false,
+  // same slugs in both languages: a static host cannot rewrite /en/prices to /en/preturi
   pathnames: {
     "/": "/",
-    "/comanda": { ro: "/comanda", en: "/order" },
-    "/verifica-actul": { ro: "/verifica-actul", en: "/check-document" },
-    "/preturi": { ro: "/preturi", en: "/prices" },
-    "/urmareste": { ro: "/urmareste", en: "/track" },
-    "/urmareste/[id]": { ro: "/urmareste/[id]", en: "/track/[id]" },
-    "/termeni": { ro: "/termeni", en: "/terms" },
-    "/confidentialitate": { ro: "/confidentialitate", en: "/privacy" },
+    "/comanda": "/comanda",
+    "/verifica-actul": "/verifica-actul",
+    "/preturi": "/preturi",
+    "/urmareste": "/urmareste",
+    "/urmareste/[id]": "/urmareste/[id]",
+    "/termeni": "/termeni",
+    "/confidentialitate": "/confidentialitate",
     "/cookies": "/cookies",
   },
 });
