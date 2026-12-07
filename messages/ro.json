@@ -46,11 +46,14 @@
     "title": "Apostilă pentru actele din Marea Britanie, în limba română.",
     "lead": "Verificăm actul, îl depunem la FCDO și vi-l trimitem înapoi. Vedeți prețul întreg înainte să plătiți și știți în fiecare zi unde este actul.",
     "ctaOrder": "Începeți comanda",
+    "ctaPrice": "Calculați prețul",
     "ctaCheck": "Nu știți dacă actul se poate apostila?",
-    "figures": {
-      "f1": "taxa FCDO, inclusă în prețul afișat",
-      "f2": "zile lucrătoare poate dura dacă trimiteți singur actul la FCDO",
-      "f3": "de la comandă la livrare, cu oameni care vă răspund în română"
+    "compare": {
+      "label": "Singur sau cu noi",
+      "diyTitle": "Singur",
+      "diy": "{fee} la FCDO. Nicio verificare înainte, nicio urmărire, fără rambursare dacă actul este respins.",
+      "usTitle": "Cu noi",
+      "us": "De la {price}, cu taxa FCDO și TVA incluse. Verificat de o persoană, urmărit, ajutor pe WhatsApp."
     },
     "whatTitle": "Ce este apostila",
     "whatBody": "Apostila este o ștampilă pusă de FCDO (Ministerul de Externe britanic) pe un act emis în Marea Britanie. Cu ea, actul este recunoscut în România și în celelalte țări care au semnat Convenția de la Haga. Fără ea, primăria, notarul sau consulatul vă pot refuza actul.",
@@ -140,13 +143,19 @@
     "title": "Calculați prețul",
     "document": "Actul",
     "speed": "Viteza",
-    "translation": "Adăugați traducere autorizată în română",
-    "return": "Cum îl primiți înapoi",
-    "certNote": "Acest act trebuie întâi certificat de un solicitor. Ne ocupăm noi, costul este inclus mai jos.",
+    "return": "Returul",
+    "copies": "Câte acte",
+    "fewer": "Unul mai puțin",
+    "more": "Încă unul",
+    "free": "gratuit",
+    "certNote": "Trebuie întâi certificat de un solicitor. Ne ocupăm noi ({price}, inclus).",
+    "total": "Total",
+    "breakdown": "Vedeți detaliile",
+    "includes": "Include taxa FCDO, TVA și returul.",
     "backBy": "Înapoi la dumneavoastră până {date}",
     "backByNote": "dacă trimiteți actul azi",
     "collectFrom": "Gata de ridicat {date}",
-    "continue": "Continuați cu acest act"
+    "continue": "Începeți comanda"
   },
   "order": {
     "title": "Comandă nouă",

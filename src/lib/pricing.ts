@@ -45,11 +45,12 @@ export function orderTotal(items: OrderItem[], returnId: ReturnId | null) {
   return orderLines(items, returnId).reduce((sum, l) => sum + l.amount, 0);
 }
 
-export function formatPrice(amount: number, locale: string) {
+/** short: drop the pence on whole amounts (£79 instead of £79.00), for tight spaces */
+export function formatPrice(amount: number, locale: string, { short = false } = {}) {
   return new Intl.NumberFormat(locale === "ro" ? "ro-RO" : "en-GB", {
     style: "currency",
     currency: "GBP",
     currencyDisplay: "narrowSymbol",
-    minimumFractionDigits: amount % 1 === 0 && amount >= 1000 ? 0 : 2,
+    minimumFractionDigits: amount % 1 === 0 && (short || amount >= 1000) ? 0 : 2,
   }).format(amount);
 }

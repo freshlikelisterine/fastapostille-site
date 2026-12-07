@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node -e \"require('fs').copyFileSync('out/ro/404/index.html','out/404.html')\"",
+    "build": "next build && node -e \"require('fs').copyFileSync('out/en/404/index.html','out/404.html')\"",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },

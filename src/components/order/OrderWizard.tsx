@@ -121,8 +121,10 @@ export function OrderWizard() {
       if (speed && speeds.some((s) => s.id === speed)) item.speed = speed;
       const tr = q.get("traducere") as TranslationChoice | null;
       if (tr) item.translation = tr;
+      // nr = how many of this document, from the calculator's counter
+      const nr = Math.min(10, Math.max(1, Number(q.get("nr")) || 1));
       const items = [...next.items];
-      items[next.cur] = item;
+      items.splice(next.cur, 1, ...Array.from({ length: nr }, () => ({ ...item })));
       next = { ...next, items };
       const ret = q.get("retur") as ReturnId | null;
       if (ret && returns.some((r) => r.id === ret)) next.returnId = ret;

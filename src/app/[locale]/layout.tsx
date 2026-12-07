@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: t("title"), template: "%s · FastApostille" },
     description: t("description"),
     metadataBase: new URL(process.env.SITE_URL ?? "https://fastapostille.co.uk"),
-    alternates: { languages: { ro: "/ro", en: "/en" } },
+    alternates: { languages: { en: "/en", ro: "/ro", "x-default": "/en" } },
   };
 }
 

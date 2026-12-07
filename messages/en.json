@@ -46,11 +46,14 @@
     "title": "Apostilles for UK documents, without the guesswork.",
     "lead": "We check your document, submit it to the FCDO and send it back to you. See the full price before you pay, and know where your document is every day.",
     "ctaOrder": "Start your order",
+    "ctaPrice": "Work out your price",
     "ctaCheck": "Not sure your document can be apostilled?",
-    "figures": {
-      "f1": "FCDO fee, included in the price you see",
-      "f2": "working days it can take if you post it to the FCDO yourself",
-      "f3": "from order to delivery, with people who answer in Romanian or English"
+    "compare": {
+      "label": "On your own or with us",
+      "diyTitle": "On your own",
+      "diy": "{fee} to the FCDO. No check first, no tracking, no refund if it is rejected.",
+      "usTitle": "With us",
+      "us": "From {price} with the FCDO fee and VAT. Checked by a person, tracked, help on WhatsApp."
     },
     "whatTitle": "What an apostille is",
     "whatBody": "An apostille is a certificate the FCDO (the UK Foreign Office) attaches to a UK document. It makes the document valid in the countries that signed the Hague Convention, including Romania. Without it, a town hall, notary or consulate abroad may refuse your document.",
@@ -140,13 +143,19 @@
     "title": "Work out your price",
     "document": "Document",
     "speed": "Speed",
-    "translation": "Add a certified Romanian translation",
-    "return": "How you get it back",
-    "certNote": "This document needs solicitor certification first. We arrange it, and the cost is included below.",
+    "return": "Return",
+    "copies": "How many",
+    "fewer": "One fewer",
+    "more": "One more",
+    "free": "free",
+    "certNote": "Needs solicitor certification first. We arrange it ({price}, included).",
+    "total": "Total",
+    "breakdown": "See breakdown",
+    "includes": "Includes the FCDO fee, VAT and return delivery.",
     "backBy": "Back with you by {date}",
     "backByNote": "if you post it today",
     "collectFrom": "Ready to collect {date}",
-    "continue": "Continue with this document"
+    "continue": "Start your order"
   },
   "order": {
     "title": "New order",

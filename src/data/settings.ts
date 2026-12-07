@@ -91,6 +91,8 @@ export const speeds: {
   /** working days at the office, from arrival to dispatch */
   workingDays: number;
   note: L10n;
+  /** a few words for tight spaces like the calculator */
+  shortNote: L10n;
 }[] = [
   {
     id: "standard",
@@ -99,6 +101,7 @@ export const speeds: {
     serviceFee: 34,
     workingDays: 5,
     note: { ro: "3–5 zile lucrătoare de la primirea actului", en: "3–5 working days from when we receive it" },
+    shortNote: { ro: "3–5 zile", en: "3 to 5 days" },
   },
   {
     id: "nextday",
@@ -107,6 +110,7 @@ export const speeds: {
     serviceFee: 59,
     workingDays: 1,
     note: { ro: "Actul trebuie să ajungă la noi până la 10:30", en: "Your document must reach us by 10:30" },
+    shortNote: { ro: "ajunge la noi până la 10:30", en: "reach us by 10:30" },
   },
 ];
 
@@ -117,10 +121,11 @@ export const surcharges = {
 
 export type ReturnId = "royalmail" | "dhl" | "pickup";
 
-export const returns: { id: ReturnId; name: L10n; price: number; workingDays: number; note: L10n }[] = [
+export const returns: { id: ReturnId; name: L10n; shortName: L10n; price: number; workingDays: number; note: L10n }[] = [
   {
     id: "royalmail",
     name: { ro: "Royal Mail Special Delivery (UK)", en: "Royal Mail Special Delivery (UK)" },
+    shortName: { ro: "Special Delivery (UK)", en: "Special Delivery (UK)" },
     price: 9,
     workingDays: 1,
     note: { ro: "Livrare urmărită, garantată până la ora 13:00 a doua zi lucrătoare", en: "Tracked, guaranteed by 1pm the next working day" },
@@ -128,6 +133,7 @@ export const returns: { id: ReturnId; name: L10n; price: number; workingDays: nu
   {
     id: "dhl",
     name: { ro: "DHL Express internațional", en: "DHL Express international" },
+    shortName: { ro: "DHL (străinătate)", en: "DHL (abroad)" },
     price: 45,
     workingDays: 3,
     note: { ro: "Livrare urmărită în România și în restul lumii, 2–4 zile lucrătoare", en: "Tracked delivery to Romania and worldwide, 2–4 working days" },
@@ -135,6 +141,7 @@ export const returns: { id: ReturnId; name: L10n; price: number; workingDays: nu
   {
     id: "pickup",
     name: { ro: "Ridicare personală", en: "Collect in person" },
+    shortName: { ro: "Ridicare personală", en: "Collect in person" },
     price: 0,
     workingDays: 0,
     note: { ro: "De la biroul nostru, după programare", en: "From our office, by appointment" },

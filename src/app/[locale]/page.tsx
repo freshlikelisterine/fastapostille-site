@@ -11,6 +11,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import styles from "./home.module.css";
 import { Arrow } from "@/components/Arrow";
 import { asset } from "@/lib/asset";
+import { JumpLink } from "@/components/JumpLink";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale: l } = await params;
@@ -21,6 +22,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   const direct = documents.filter((d) => !d.needsCertification);
   const certified = documents.filter((d) => d.needsCertification);
+  const standard = speeds.find((s) => s.id === "standard")!;
 
   return (
     <>
@@ -31,9 +33,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <h1>{t("title")}</h1>
             <p className="lead">{t("lead")}</p>
             <div className={styles.heroCtas}>
-              <Link href="/comanda" className="btn btn-primary">
-                {t("ctaOrder")}
-              </Link>
+              {/* mobile only: the calculator sits below the fold */}
+              <JumpLink to="price" className={`btn btn-secondary ${styles.jumpToPrice}`}>
+                {t("ctaPrice")}
+              </JumpLink>
               <Link href="/verifica-actul" className="btn btn-quiet">
                 {t("ctaCheck")}
               </Link>
@@ -45,20 +48,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* figures */}
-      <section className={`band ${styles.figuresBand}`}>
-        <div className={`wrap ${styles.figures}`}>
-          <div>
-            <strong>£45</strong>
-            <span>{t("figures.f1")}</span>
+      {/* on your own or with us */}
+      <section className={`band ${styles.compareBand}`} aria-label={t("compare.label")}>
+        <div className={`wrap ${styles.compare}`}>
+          <div className={styles.compareRow}>
+            <h2>{t("compare.diyTitle")}</h2>
+            <p>{t("compare.diy", { fee: formatPrice(standard.fcdoFee, locale, { short: true }) })}</p>
           </div>
-          <div>
-            <strong>25</strong>
-            <span>{t("figures.f2")}</span>
-          </div>
-          <div>
-            <strong>RO · EN</strong>
-            <span>{t("figures.f3")}</span>
+          <div className={`${styles.compareRow} ${styles.compareUs}`}>
+            <h2>{t("compare.usTitle")}</h2>
+            <p>{t("compare.us", { price: formatPrice(standard.fcdoFee + standard.serviceFee, locale, { short: true }) })}</p>
           </div>
         </div>
       </section>
