@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { contact } from "@/data/settings";
-import { whatsappHref } from "@/lib/whatsapp";
+import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
 import styles from "./Footer.module.css";
 
@@ -32,13 +32,14 @@ export async function Footer() {
               <li><Link href="/preturi">{nav("prices")}</Link></li>
               <li><Link href="/verifica-actul">{nav("check")}</Link></li>
               <li><Link href="/urmareste">{nav("track")}</Link></li>
+              <li><Link href="/firme">{nav("business")}</Link></li>
             </ul>
           </div>
           <div>
             <h2 className={styles.h}>{t("contact")}</h2>
             <ul>
               <li><a href={whatsappHref(w("prefill"))} target="_blank" rel="noopener">WhatsApp</a></li>
-              <li><a href={`tel:${contact.phoneDisplay.replace(/\s/g, "")}`}>{contact.phoneDisplay}</a></li>
+              <li><a href={telHref()}>{contact.phoneDisplay}</a></li>
               <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
               <li className={styles.plain}>{contact.hours[locale]}</li>
             </ul>
@@ -47,6 +48,8 @@ export async function Footer() {
             <h2 className={styles.h}>{t("legal")}</h2>
             <ul>
               <li><Link href="/termeni">{t("terms")}</Link></li>
+              <li><Link href={{ pathname: "/termeni", hash: "refunds" }}>{t("refunds")}</Link></li>
+              <li><Link href={{ pathname: "/termeni", hash: "complaints" }}>{t("complaints")}</Link></li>
               <li><Link href="/confidentialitate">{t("privacy")}</Link></li>
               <li><Link href="/cookies">{t("cookies")}</Link></li>
             </ul>

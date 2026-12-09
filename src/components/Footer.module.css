@@ -79,3 +79,9 @@
     grid-column: auto;
   }
 }
+
+@media print {
+  .footer {
+    display: none;
+  }
+}

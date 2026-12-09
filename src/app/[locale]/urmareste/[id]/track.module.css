@@ -57,6 +57,14 @@
   display: grid;
   gap: 2px;
 }
+.logNote {
+  display: block;
+  margin-top: 4px;
+  padding: 10px 14px;
+  background: var(--tint);
+  border-radius: var(--radius-sm);
+  white-space: pre-line;
+}
 .log time {
   color: var(--muted);
   font-size: 0.9rem;

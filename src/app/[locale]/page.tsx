@@ -1,16 +1,16 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { contact, documents, speeds, surcharges } from "@/data/settings";
-import { formatPrice } from "@/lib/pricing";
-import { whatsappHref } from "@/lib/whatsapp";
+import { formatPrice, startingPrice } from "@/lib/pricing";
+import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { Calculator } from "@/components/Calculator";
 import { StepsDiagram } from "@/components/StepsDiagram";
 import { TrackScene } from "@/components/TrackScene";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import styles from "./home.module.css";
 import { Arrow } from "@/components/Arrow";
-import { asset } from "@/lib/asset";
 import { JumpLink } from "@/components/JumpLink";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -57,7 +57,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <div className={`${styles.compareRow} ${styles.compareUs}`}>
             <h2>{t("compare.usTitle")}</h2>
-            <p>{t("compare.us", { price: formatPrice(standard.fcdoFee + standard.serviceFee, locale, { short: true }) })}</p>
+            <p>{t("compare.us", { price: formatPrice(startingPrice(standard), locale, { short: true }) })}</p>
           </div>
         </div>
       </section>
@@ -115,10 +115,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <div key={s.id} className={styles.priceCard}>
                 <h3>{s.name[locale]}</h3>
                 <p className={styles.price}>
-                  {formatPrice(s.fcdoFee + s.serviceFee, locale)}
+                  {formatPrice(startingPrice(s), locale)}
                   <span> {t("perDocument")}</span>
                 </p>
                 <p className="muted">{s.note[locale]}</p>
+                {s.orderTotals && s.orderTotals.length > 1 && (
+                  <p className="muted small">{t("nextdayMore", { price: formatPrice(s.orderTotals[1], locale) })}</p>
+                )}
                 <Link
                   href={{ pathname: "/comanda", query: { viteza: s.id } }}
                   className={`btn ${s.id === "standard" ? "btn-primary" : "btn-secondary"}`}
@@ -130,8 +133,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <div className={`${styles.priceCard} ${styles.priceCardQuiet}`}>
               <h3>{t("sameDay")}</h3>
               <p className="muted">{t("sameDayBody")}</p>
-              <a className="btn btn-secondary" href={whatsappHref(w("prefill"))} target="_blank" rel="noopener">
-                <WhatsAppIcon size={18} />
+              <a className="btn btn-secondary" href={telHref()}>
                 {t("sameDayCta")}
               </a>
             </div>

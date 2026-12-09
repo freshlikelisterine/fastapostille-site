@@ -5,7 +5,10 @@ import styles from "./LegalPage.module.css";
 export type LegalKind = "terms" | "privacy" | "cookies";
 
 // draft date until the client signs off the texts
-const UPDATED = new Date("2026-12-06");
+const UPDATED = new Date("2026-12-09");
+
+/** one section: a heading, one or more paragraphs, an optional anchor id for links like /terms#refunds */
+type Section = { id?: string; h: string; p: string | string[] };
 
 export async function legalTitle(locale: string, kind: LegalKind) {
   const t = await getTranslations({ locale, namespace: `legal.${kind}` });
@@ -15,7 +18,7 @@ export async function legalTitle(locale: string, kind: LegalKind) {
 export async function LegalPage({ kind }: { kind: LegalKind }) {
   const t = await getTranslations("legal");
   const format = await getFormatter();
-  const sections = t.raw(`${kind}.sections`) as { h: string; p: string }[];
+  const sections = t.raw(`${kind}.sections`) as Section[];
 
   return (
     <section className={head.page}>
@@ -30,9 +33,11 @@ export async function LegalPage({ kind }: { kind: LegalKind }) {
         <p className={styles.draft}>{t("draft")}</p>
         <div className={styles.body}>
           {sections.map((s) => (
-            <section key={s.h}>
+            <section key={s.h} id={s.id}>
               <h2>{s.h}</h2>
-              <p>{s.p}</p>
+              {(Array.isArray(s.p) ? s.p : [s.p]).map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
             </section>
           ))}
         </div>

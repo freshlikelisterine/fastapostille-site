@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { documentGroups, documents, returns, speeds, surcharges, type ReturnId, type SpeedId } from "@/data/settings";
-import { orderLines, orderTotal, formatPrice, type OrderItem } from "@/lib/pricing";
+import { orderLines, orderTotal, formatPrice, startingPrice, type OrderItem } from "@/lib/pricing";
 import { estimateBackBy, formatDay } from "@/lib/dates";
 import { useToday } from "@/lib/useToday";
 import styles from "./Calculator.module.css";
@@ -71,7 +71,7 @@ export function Calculator({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
           <select className={styles.rowSelect} value={ret} onChange={(e) => setRet(e.target.value as ReturnId)}>
             {returns.map((x) => (
               <option key={x.id} value={x.id}>
-                {x.shortName[locale]} · {x.price ? price(x.price) : t("free")}
+                {x.shortName[locale]} · {x.byZone ? t("fromPrice", { price: price(x.price) }) : x.price ? price(x.price) : t("free")}
               </option>
             ))}
           </select>
@@ -103,7 +103,7 @@ export function Calculator({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
               <span>
                 {sp.name[locale]}
                 <small>
-                  {price(sp.fcdoFee + sp.serviceFee)} · {sp.shortNote[locale]}
+                  {price(startingPrice(sp))} · {sp.shortNote[locale]}
                 </small>
               </span>
             </label>

@@ -115,7 +115,56 @@
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
+/* tables sit on a tint band here: white rows keep them readable */
+:global(.band) .table th,
+:global(.band) .table td {
+  background: #fff;
+}
+.table + .table {
+  margin-top: 16px;
+}
+.caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding-bottom: 2px;
+}
+
+/* next working day: price for 1 to 10 documents */
+.tiers {
+  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.tiers div {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 2px;
+}
+.tiers dt {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.tiers dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .tiers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 960px) {
+  .tiers {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
   .split {
     grid-template-columns: 1fr 1fr;
     gap: 72px;

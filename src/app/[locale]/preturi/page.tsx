@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { returns, speeds, surcharges } from "@/data/settings";
-import { formatPrice } from "@/lib/pricing";
+import { dhlZoneNames, dhlZonePrices, professional, returns, speeds, surcharges, type DhlZone } from "@/data/settings";
+import { formatPrice, startingPrice } from "@/lib/pricing";
+import { telHref } from "@/lib/whatsapp";
 import { Calculator } from "@/components/Calculator";
 import home from "../home.module.css";
 import head from "../page-head.module.css";
@@ -14,6 +15,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/preturi"
   return { title: t("metaTitle") };
 }
 
+const zoneOrder: DhlZone[] = ["eu", "europe", "americas", "world", "special"];
+
 export default async function PricesPage({ params }: PageProps<"/[locale]/preturi">) {
   const { locale: l } = await params;
   const locale = l as "ro" | "en";
@@ -21,9 +24,14 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
   const t = await getTranslations("pricesPage");
   const h = await getTranslations("home");
   const tl = await getTranslations("lines");
+  const tc = await getTranslations("calc");
   const std = speeds[0];
-  const stdTotal = std.fcdoFee + std.serviceFee;
+  const stdTotal = startingPrice(std);
   const fcdoPct = Math.round((std.fcdoFee / stdTotal) * 100);
+  const nextDay = speeds.find((s) => s.orderTotals?.length);
+  const ukReturns = returns.filter((r) => r.region === "uk");
+  const rmIntl = returns.find((r) => r.id === "rmintl");
+  const pickup = returns.find((r) => r.region === "pickup");
 
   return (
     <>
@@ -38,8 +46,8 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
               <div key={s.id} className={`${home.priceCard} ${styles.card}`}>
                 <h2 className={styles.cardTitle}>{s.name[locale]}</h2>
                 <p className={home.price}>
-                  {formatPrice(s.fcdoFee + s.serviceFee, locale)}
-                  <span> {h("perDocument")}</span>
+                  {formatPrice(startingPrice(s), locale)}
+                  <span> {s.orderTotals ? t("firstDocument") : h("perDocument")}</span>
                 </p>
                 <p className="muted">{s.note[locale]}</p>
                 <dl className={styles.mini}>
@@ -49,7 +57,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
                   </div>
                   <div>
                     <dt>{tl("service")}</dt>
-                    <dd>{formatPrice(s.serviceFee, locale)}</dd>
+                    <dd>{formatPrice(startingPrice(s) - s.fcdoFee, locale)}</dd>
                   </div>
                 </dl>
                 <Link href={{ pathname: "/comanda", query: { viteza: s.id } }} className="btn btn-primary">
@@ -60,12 +68,40 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
             <div className={`${home.priceCard} ${home.priceCardQuiet}`}>
               <h2 className={styles.cardTitle}>{h("sameDay")}</h2>
               <p className="muted">{h("sameDayBody")}</p>
+              <a className="btn btn-secondary" href={telHref()}>
+                {h("sameDayCta")}
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section band">
+      {nextDay?.orderTotals && (
+        <section className="section band">
+          <div className="wrap">
+            <h2>{t("tiersTitle")}</h2>
+            <p className="muted" style={{ marginTop: 12, maxWidth: "40rem" }}>
+              {t("tiersBody")}
+            </p>
+            <dl className={styles.tiers}>
+              {nextDay.orderTotals.map((total, i) => (
+                <div key={i}>
+                  <dt>{t("tiersCount", { n: i + 1 })}</dt>
+                  <dd>{formatPrice(total, locale)}</dd>
+                </div>
+              ))}
+              {nextDay.eachAfter && (
+                <div>
+                  <dt>{t("tiersAfter", { n: nextDay.orderTotals.length })}</dt>
+                  <dd>+ {formatPrice(nextDay.eachAfter, locale)}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      <section className="section">
         <div className={`wrap ${styles.split}`}>
           <div>
             <h2>{t("whereTitle")}</h2>
@@ -74,7 +110,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
             </p>
           </div>
           <div>
-            <div className={styles.bar} role="img" aria-label={`${tl("fcdo")} ${formatPrice(std.fcdoFee, locale)}, ${tl("service")} ${formatPrice(std.serviceFee, locale)}`}>
+            <div className={styles.bar} role="img" aria-label={`${tl("fcdo")} ${formatPrice(std.fcdoFee, locale)}, ${tl("service")} ${formatPrice(stdTotal - std.fcdoFee, locale)}`}>
               <span style={{ width: `${fcdoPct}%` }} className={styles.barFcdo} />
               <span style={{ width: `${100 - fcdoPct}%` }} className={styles.barUs} />
             </div>
@@ -89,7 +125,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
                 <dt>
                   <span className={styles.swUs} /> {tl("service")}
                 </dt>
-                <dd>{formatPrice(std.serviceFee, locale)}</dd>
+                <dd>{formatPrice(stdTotal - std.fcdoFee, locale)}</dd>
               </div>
               <div className={styles.legendTotal}>
                 <dt>{tl("total")}</dt>
@@ -100,7 +136,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
         </div>
       </section>
 
-      <section className="section">
+      <section className="section band">
         <div className={`wrap ${styles.tables}`}>
           <div>
             <h2 className={styles.tableTitle}>{t("extrasTitle")}</h2>
@@ -120,14 +156,31 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
                   </th>
                   <td>+ {formatPrice(surcharges.translation, locale)}</td>
                 </tr>
+                <tr>
+                  <th scope="row">
+                    {t("extrasDropOff")}
+                    <span>{t("extrasDropOffNote")}</span>
+                  </th>
+                  <td>{tc("free")}</td>
+                </tr>
               </tbody>
             </table>
+            <h2 className={styles.tableTitle} style={{ marginTop: 40 }}>
+              {t("businessTitle")}
+            </h2>
+            <p className="muted">
+              {t("businessBody", { fee: formatPrice(professional.fee, locale), n: professional.perDocuments })}{" "}
+              <Link href="/firme" className="text-link">
+                {t("businessLink")}
+              </Link>
+            </p>
           </div>
           <div>
             <h2 className={styles.tableTitle}>{t("returnsTitle")}</h2>
             <table className={styles.table}>
+              <caption className={styles.caption}>{t("returnsUk")}</caption>
               <tbody>
-                {returns.map((r) => (
+                {ukReturns.map((r) => (
                   <tr key={r.id}>
                     <th scope="row">
                       {r.name[locale]}
@@ -136,18 +189,55 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
                     <td>{formatPrice(r.price, locale)}</td>
                   </tr>
                 ))}
+                {pickup && (
+                  <tr>
+                    <th scope="row">
+                      {pickup.name[locale]}
+                      <span>{pickup.note[locale]}</span>
+                    </th>
+                    <td>{tc("free")}</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+            <table className={styles.table}>
+              <caption className={styles.caption}>{t("returnsAbroad")}</caption>
+              <tbody>
+                {rmIntl && (
+                  <tr>
+                    <th scope="row">
+                      {rmIntl.name[locale]}
+                      <span>{rmIntl.note[locale]}</span>
+                    </th>
+                    <td>{formatPrice(rmIntl.price, locale)}</td>
+                  </tr>
+                )}
+                {zoneOrder.map((z) => (
+                  <tr key={z}>
+                    <th scope="row">
+                      DHL Express
+                      <span>{dhlZoneNames[z][locale]}</span>
+                    </th>
+                    <td>{formatPrice(dhlZonePrices[z], locale)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <section className="section band">
+      <section className="section">
         <div className={`wrap ${styles.split}`}>
           <div>
             <h2>{t("refundTitle")}</h2>
             <p className="muted" style={{ marginTop: 12 }}>
               {t("refundBody")}
+            </p>
+            <p style={{ marginTop: 12 }}>
+              <Link href="/termeni" className="text-link">
+                {t("refundLink")}
+              </Link>
             </p>
           </div>
           <div>

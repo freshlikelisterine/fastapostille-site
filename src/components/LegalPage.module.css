@@ -27,3 +27,4 @@
 .body p {
   color: #3d383c;
 }
+.body section { scroll-margin-top: 96px; }
