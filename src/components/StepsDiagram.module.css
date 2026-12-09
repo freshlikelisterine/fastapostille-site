@@ -1,60 +1,96 @@
+.wrap {
+  --size: 56px;
+  --circle-line: 2px;
+}
 .steps {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 36px;
+  gap: 32px;
 }
 .step {
   position: relative;
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: var(--size) 1fr;
   gap: 20px;
+  align-items: start;
+  align-content: start; /* shorter steps keep their text at the top, in line with the others */
 }
+
+/* circle: empty for the customer's part, soft blue while we work, solid when it's back */
 .circle {
-  width: 28px;
-  height: 28px;
-  border-radius: 99px;
-  border: 2px solid var(--ink);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
   background: var(--paper);
+  box-shadow: inset 0 0 0 var(--circle-line) var(--ink);
   position: relative;
   z-index: 1;
 }
-.last .circle {
-  background: var(--accent);
-  border-color: var(--accent);
+.ours {
+  color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 var(--circle-line) var(--accent);
 }
+.done {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 8px 20px -8px rgb(43 69 196 / 0.6);
+}
+
+/* the line to the next step, greying into blue along the way */
 .step:not(.last)::before {
   content: "";
   position: absolute;
-  left: 13px;
-  top: 28px;
-  bottom: -36px;
+  left: calc(var(--size) / 2 - 1px);
+  top: var(--size);
+  bottom: -32px;
   width: 2px;
-  background: var(--line);
+  background: linear-gradient(to bottom, var(--line), #c3cdf2);
+}
+.step:nth-child(3)::before {
+  background: linear-gradient(to bottom, #c3cdf2, var(--accent));
+}
+
+.text {
+  padding-top: 14px;
 }
 .step h3 {
   margin-bottom: 6px;
 }
-.step p {
+.body {
   color: var(--muted);
 }
 
 @media (min-width: 900px) {
+  .wrap {
+    --size: 64px;
+  }
   .steps {
     grid-template-columns: repeat(4, 1fr);
     gap: 28px;
   }
   .step {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 24px;
+  }
+  .text {
+    padding-top: 0;
   }
   .step:not(.last)::before {
-    left: 28px;
-    right: -28px;
-    top: 13px;
+    left: calc(var(--size) + 10px);
+    right: calc(-28px + 10px);
+    top: calc(var(--size) / 2 - 1px);
     bottom: auto;
     width: auto;
     height: 2px;
+    background: linear-gradient(to right, var(--line), #c3cdf2);
+  }
+  .step:nth-child(3)::before {
+    background: linear-gradient(to right, #c3cdf2, var(--accent));
   }
 }

@@ -25,7 +25,29 @@
 
 /* on your own or with us: two thin rows right under the hero */
 .compareBand {
+  position: relative;
   padding-block: 24px;
+}
+/* soft wavy edges instead of straight ones, drawn in the band's own colour */
+.compareBand::before,
+.compareBand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: var(--tint);
+  -webkit-mask: var(--wave) repeat-x 0 0 / 260px 20px;
+  mask: var(--wave) repeat-x 0 0 / 260px 20px;
+  pointer-events: none;
+}
+.compareBand::before {
+  bottom: calc(100% - 1px);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10C30 10 25 1 45 1S60 10 90 10s25-9 45-9 25 9 45 9v10z'/%3E%3C/svg%3E");
+}
+.compareBand::after {
+  top: calc(100% - 1px);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0V10c30 0 25 9 45 9s15-9 45-9 25 9 45 9 25-9 45-9V0z'/%3E%3C/svg%3E");
 }
 .compare {
   display: grid;

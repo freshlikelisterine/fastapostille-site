@@ -74,7 +74,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             src={asset("/images/apostila.webp")}
             alt={t("whatImageAlt")}
             width={2000}
-            height={1253}
+            height={1250}
             sizes="(min-width: 960px) 560px, 100vw"
           />
         </div>
@@ -98,7 +98,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             />
           </div>
           <StepsDiagram
-            steps={[1, 2, 3, 4].map((n) => ({ title: t(`steps.s${n}t`), body: t(`steps.s${n}b`) }))}
+            steps={(["phone", "envelope", "check", "home"] as const).map((icon, i) => ({
+              title: t(`steps.s${i + 1}t`),
+              body: t(`steps.s${i + 1}b`),
+              icon,
+              ours: i >= 2,
+            }))}
           />
         </div>
       </section>

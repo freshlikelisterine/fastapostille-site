@@ -86,7 +86,7 @@ const emptyDetails: Details = {
   startNow: false,
 };
 
-const initialState: State = { items: [{ countryCode: "RO", translation: "none" }], cur: 0, returnId: null, details: emptyDetails };
+const initialState: State = { items: [{ translation: "none" }], cur: 0, returnId: null, details: emptyDetails };
 
 const stageOf: Record<Step, "docs" | "delivery" | "details" | "pay"> = {
   document: "docs",
@@ -277,7 +277,11 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     go("documents");
   }
   function addAnother() {
-    setState((s) => ({ ...s, items: [...s.items.filter(isComplete), { countryCode: "RO", translation: "none" }], cur: s.items.filter(isComplete).length }));
+    setState((s) => {
+      const done = s.items.filter(isComplete);
+      // most orders go to one country: start the next document with the last one's
+      return { ...s, items: [...done, { countryCode: done.at(-1)?.countryCode, translation: "none" }], cur: done.length };
+    });
     go("document");
   }
   function editItem(index: number) {
@@ -529,6 +533,9 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
             value={item.countryCode ?? ""}
             onChange={(e) => setItem({ countryCode: e.target.value })}
           >
+            <option value="" disabled>
+              {t("countryChoose")}
+            </option>
             {[...countries]
               .sort((a, b) => (a.code === "RO" ? -1 : b.code === "RO" ? 1 : a.name[locale].localeCompare(b.name[locale], locale)))
               .map((c) => (
