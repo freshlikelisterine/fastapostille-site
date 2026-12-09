@@ -3,13 +3,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Checker } from "@/components/checker/Checker";
 import styles from "../page-head.module.css";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/verifica-actul">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/check-document">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "checker" });
   return { title: t("metaTitle") };
 }
 
-export default async function CheckerPage({ params }: PageProps<"/[locale]/verifica-actul">) {
+export default async function CheckerPage({ params }: PageProps<"/[locale]/check-document">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("checker");

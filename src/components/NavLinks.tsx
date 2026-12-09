@@ -11,14 +11,14 @@ export function NavLinks() {
 
   return (
     <>
-      <Link href="/preturi" aria-current={current("/preturi")}>
+      <Link href="/prices" aria-current={current("/prices")}>
         {t("prices")}
       </Link>
       <Link href={{ pathname: "/", hash: "cum-functioneaza" }}>{t("how")}</Link>
-      <Link href="/verifica-actul" aria-current={current("/verifica-actul")}>
+      <Link href="/check-document" aria-current={current("/check-document")}>
         {t("check")}
       </Link>
-      <Link href="/urmareste" aria-current={current("/urmareste")}>
+      <Link href="/track" aria-current={current("/track")}>
         {t("track")}
       </Link>
     </>

@@ -67,7 +67,7 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/urmareste/[id]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/track/[id]">): Promise<Metadata> {
   const { locale, id } = await params;
   const t = await getTranslations({ locale, namespace: "track" });
   return { title: t("orderTitle", { id }), robots: { index: false } };
@@ -171,7 +171,7 @@ async function orderView(order: Order): Promise<View> {
   };
 }
 
-export default async function OrderTrackingPage({ params }: PageProps<"/[locale]/urmareste/[id]">) {
+export default async function OrderTrackingPage({ params }: PageProps<"/[locale]/track/[id]">) {
   const { locale: l, id: rawId } = await params;
   const locale = l as "ro" | "en";
   setRequestLocale(locale);
@@ -251,7 +251,7 @@ export default async function OrderTrackingPage({ params }: PageProps<"/[locale]
               )}
               {view.waiting && view.slipKey && (
                 <p className={styles.nowBody}>
-                  <Link className="text-link" href={{ pathname: "/urmareste/[id]/fisa", params: { id }, query: { k: view.slipKey } }}>
+                  <Link className="text-link" href={{ pathname: "/track/[id]/slip", params: { id }, query: { k: view.slipKey } }}>
                     {t("slipLink")}
                   </Link>
                 </p>

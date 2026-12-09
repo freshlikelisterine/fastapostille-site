@@ -9,7 +9,18 @@ import home from "../home.module.css";
 import head from "../page-head.module.css";
 import styles from "./prices.module.css";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/preturi">): Promise<Metadata> {
+// sheets under the top one, each peeking 4px lower and a little narrower
+function pile(extra: number) {
+  const layers: string[] = [];
+  for (let i = 1; i <= extra; i++) {
+    const y = i * 4;
+    const spread = -i * 1.5;
+    layers.push(`0 ${y}px 0 ${spread}px #fff`, `0 ${y + 1}px 0 ${spread}px #cfc9cd`);
+  }
+  return layers.length ? layers.join(", ") : undefined;
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/prices">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pricesPage" });
   return { title: t("metaTitle") };
@@ -17,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/preturi"
 
 const zoneOrder: DhlZone[] = ["eu", "europe", "americas", "world", "special"];
 
-export default async function PricesPage({ params }: PageProps<"/[locale]/preturi">) {
+export default async function PricesPage({ params }: PageProps<"/[locale]/prices">) {
   const { locale: l } = await params;
   const locale = l as "ro" | "en";
   setRequestLocale(locale);
@@ -60,7 +71,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
                     <dd>{formatPrice(startingPrice(s) - s.fcdoFee, locale)}</dd>
                   </div>
                 </dl>
-                <Link href={{ pathname: "/comanda", query: { viteza: s.id } }} className="btn btn-primary">
+                <Link href={{ pathname: "/order", query: { speed: s.id } }} className="btn btn-primary">
                   {h("ctaOrder")}
                 </Link>
               </div>
@@ -83,20 +94,25 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
             <p className="muted" style={{ marginTop: 12, maxWidth: "40rem" }}>
               {t("tiersBody")}
             </p>
+            {/* each tier is drawn as a sheet of paper; the pile behind it grows with the count */}
             <dl className={styles.tiers}>
               {nextDay.orderTotals.map((total, i) => (
-                <div key={i}>
+                <div key={i} className={styles.sheet} style={{ boxShadow: pile(i) }}>
                   <dt>{t("tiersCount", { n: i + 1 })}</dt>
-                  <dd>{formatPrice(total, locale)}</dd>
+                  <dd>
+                    <span className={styles.sheetPrice}>{formatPrice(total, locale)}</span>
+                    <span className={styles.sheetEach}>
+                      {t("tiersEach", { price: formatPrice(Math.round((total / (i + 1)) * 100) / 100, locale) })}
+                    </span>
+                  </dd>
                 </div>
               ))}
-              {nextDay.eachAfter && (
-                <div>
-                  <dt>{t("tiersAfter", { n: nextDay.orderTotals.length })}</dt>
-                  <dd>+ {formatPrice(nextDay.eachAfter, locale)}</dd>
-                </div>
-              )}
             </dl>
+            {nextDay.eachAfter && (
+              <p className={styles.tiersAfter}>
+                {t("tiersAfter", { n: nextDay.orderTotals.length })}: <strong>+ {formatPrice(nextDay.eachAfter, locale)}</strong>
+              </p>
+            )}
           </div>
         </section>
       )}
@@ -170,7 +186,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
             </h2>
             <p className="muted">
               {t("businessBody", { fee: formatPrice(professional.fee, locale), n: professional.perDocuments })}{" "}
-              <Link href="/firme" className="text-link">
+              <Link href="/business" className="text-link">
                 {t("businessLink")}
               </Link>
             </p>
@@ -235,7 +251,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/pretur
               {t("refundBody")}
             </p>
             <p style={{ marginTop: 12 }}>
-              <Link href="/termeni" className="text-link">
+              <Link href="/terms" className="text-link">
                 {t("refundLink")}
               </Link>
             </p>

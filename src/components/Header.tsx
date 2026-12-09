@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
-import { LanguageSwitch } from "./LanguageSwitch";
 import { NavLinks } from "./NavLinks";
 import { MobileMenu } from "./MobileMenu";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -24,14 +23,11 @@ export async function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <span className={styles.langDesktop}>
-            <LanguageSwitch />
-          </span>
           <a className={styles.wa} href={whatsappHref(w("prefill"))} target="_blank" rel="noopener">
             <WhatsAppIcon />
             <span className={styles.waText}>{w("short")}</span>
           </a>
-          <Link href="/comanda" className={`btn btn-primary ${styles.cta}`}>
+          <Link href="/order" className={`btn btn-primary ${styles.cta}`}>
             {t("order")}
           </Link>
           <MobileMenu />

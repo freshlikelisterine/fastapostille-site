@@ -7,13 +7,13 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import head from "../page-head.module.css";
 import styles from "./business.module.css";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/firme">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/business">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "business" });
   return { title: t("metaTitle"), description: t("lead") };
 }
 
-export default async function BusinessPage({ params }: PageProps<"/[locale]/firme">) {
+export default async function BusinessPage({ params }: PageProps<"/[locale]/business">) {
   const { locale: l } = await params;
   const locale = l as "ro" | "en";
   setRequestLocale(locale);

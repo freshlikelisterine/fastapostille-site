@@ -44,7 +44,6 @@
 }
 /* each link grows a soft blue pill on hover */
 .nav a,
-.lang,
 .wa {
   position: relative;
   isolation: isolate;
@@ -57,7 +56,6 @@
   border-radius: 999px;
 }
 .nav a::before,
-.lang::before,
 .wa::before {
   content: "";
   position: absolute;
@@ -75,12 +73,10 @@
     transform 0.35s var(--ease-out);
 }
 .nav a:hover,
-.lang:hover,
 .wa:hover {
   color: var(--accent-strong);
 }
 .nav a:hover::before,
-.lang:hover::before,
 .wa:hover::before {
   opacity: 1;
   transform: scale(1);
@@ -102,7 +98,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .nav a::before,
-  .lang::before,
   .wa::before {
     transform: none;
     transition: opacity 0.15s ease;
@@ -116,17 +111,6 @@
   gap: 6px;
 }
 
-.lang {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.95rem;
-  color: var(--muted);
-  cursor: pointer;
-  border-radius: 999px;
-}
 
 .wa {
   display: inline-flex;
@@ -261,9 +245,6 @@
   flex: 1 1 auto;
   white-space: nowrap;
 }
-.menuLang {
-  justify-self: center;
-}
 .menuHours {
   text-align: center;
   color: var(--muted);
@@ -289,14 +270,7 @@
 }
 
 /* the language switch moves into the menu on smaller screens */
-.langDesktop {
-  display: none;
-}
-
 @media (min-width: 1040px) {
-  .langDesktop {
-    display: contents;
-  }
   .nav {
     display: flex;
   }

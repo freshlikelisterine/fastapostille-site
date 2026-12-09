@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { contact } from "@/data/settings";
 import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
+import { LanguageSwitch } from "./LanguageSwitch";
 import styles from "./Footer.module.css";
 
 export async function Footer() {
@@ -28,11 +29,11 @@ export async function Footer() {
           <div>
             <h2 className={styles.h}>{t("service")}</h2>
             <ul>
-              <li><Link href="/comanda">{nav("order")}</Link></li>
-              <li><Link href="/preturi">{nav("prices")}</Link></li>
-              <li><Link href="/verifica-actul">{nav("check")}</Link></li>
-              <li><Link href="/urmareste">{nav("track")}</Link></li>
-              <li><Link href="/firme">{nav("business")}</Link></li>
+              <li><Link href="/order">{nav("order")}</Link></li>
+              <li><Link href="/prices">{nav("prices")}</Link></li>
+              <li><Link href="/check-document">{nav("check")}</Link></li>
+              <li><Link href="/track">{nav("track")}</Link></li>
+              <li><Link href="/business">{nav("business")}</Link></li>
             </ul>
           </div>
           <div>
@@ -47,10 +48,10 @@ export async function Footer() {
           <div>
             <h2 className={styles.h}>{t("legal")}</h2>
             <ul>
-              <li><Link href="/termeni">{t("terms")}</Link></li>
-              <li><Link href={{ pathname: "/termeni", hash: "refunds" }}>{t("refunds")}</Link></li>
-              <li><Link href={{ pathname: "/termeni", hash: "complaints" }}>{t("complaints")}</Link></li>
-              <li><Link href="/confidentialitate">{t("privacy")}</Link></li>
+              <li><Link href="/terms">{t("terms")}</Link></li>
+              <li><Link href={{ pathname: "/terms", hash: "refunds" }}>{t("refunds")}</Link></li>
+              <li><Link href={{ pathname: "/terms", hash: "complaints" }}>{t("complaints")}</Link></li>
+              <li><Link href="/privacy">{t("privacy")}</Link></li>
               <li><Link href="/cookies">{t("cookies")}</Link></li>
             </ul>
           </div>
@@ -62,6 +63,10 @@ export async function Footer() {
           {contact.address}
         </p>
         <p className={styles.demo}>{t("demo")}</p>
+        {/* english is the main site; romanian is offered quietly here */}
+        <p className={styles.langLine}>
+          <LanguageSwitch className={styles.lang} />
+        </p>
       </div>
     </footer>
   );

@@ -70,6 +70,25 @@
   color: #7d757a;
   font-size: 0.82rem;
 }
+.langLine {
+  margin-top: 24px;
+}
+.lang {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.88rem;
+  color: #bdb6ba;
+  text-decoration: underline;
+  text-decoration-color: #6a6268;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.lang:hover {
+  color: #fff;
+}
 
 @media (min-width: 800px) {
   .grid {

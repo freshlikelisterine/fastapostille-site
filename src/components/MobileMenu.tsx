@@ -6,7 +6,6 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { contact } from "@/data/settings";
 import { whatsappHref } from "@/lib/whatsapp";
 import { NavLinks } from "./NavLinks";
-import { LanguageSwitch } from "./LanguageSwitch";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import styles from "./Header.module.css";
 
@@ -49,15 +48,12 @@ export function MobileMenu() {
         {/* a click on the current page's link does not change the pathname, so close here too */}
         <nav className={styles.menuLinks} aria-label={t("menu")} onClick={() => setOpen(false)}>
           <NavLinks />
-          <Link href="/comanda" className="btn btn-primary btn-block">
+          <Link href="/order" className="btn btn-primary btn-block">
             {t("order")}
           </Link>
         </nav>
 
         <div className={styles.menuContact}>
-          <div className={styles.menuLang}>
-            <LanguageSwitch />
-          </div>
           <div className={styles.menuButtons}>
             <a className="btn btn-secondary" href={whatsappHref(w("prefill"))} target="_blank" rel="noopener">
               <WhatsAppIcon size={20} />

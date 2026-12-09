@@ -12,7 +12,7 @@
     "track": "Urmăriți comanda",
     "order": "Comandați",
     "menu": "Meniu",
-    "switchTo": "English",
+    "switchTo": "English version",
     "switchLabel": "Schimbați limba în engleză",
     "business": "Pentru firme"
   },
@@ -405,6 +405,7 @@
     "tiersBody": "Prețul total pentru actele cu serviciul a doua zi lucrătoare din aceeași comandă, cu taxa FCDO și TVA incluse.",
     "tiersCount": "{n, plural, one {# act} few {# acte} other {# de acte}}",
     "tiersAfter": "Fiecare act după {n}",
+    "tiersEach": "{price} de act",
     "extrasDropOff": "Predare sau ridicare personală",
     "extrasDropOffNote": "La biroul nostru, după programare.",
     "businessTitle": "Solicitori, notari și agenții",

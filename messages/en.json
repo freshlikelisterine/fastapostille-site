@@ -12,7 +12,7 @@
     "track": "Track an order",
     "order": "Order",
     "menu": "Menu",
-    "switchTo": "Română",
+    "switchTo": "Versiunea în limba română",
     "switchLabel": "Change language to Romanian",
     "business": "For businesses"
   },
@@ -404,7 +404,8 @@
     "tiersTitle": "Next working day: the more you send, the less each costs",
     "tiersBody": "Total for the whole order at next working day speed, FCDO fee and VAT included.",
     "tiersCount": "{n, plural, one {# document} other {# documents}}",
-    "tiersAfter": "Each one after {n}",
+    "tiersAfter": "Each document after {n}",
+    "tiersEach": "{price} each",
     "extrasDropOff": "Drop off or collect in person",
     "extrasDropOffNote": "At our office, by appointment.",
     "businessTitle": "Solicitors, notaries and agencies",

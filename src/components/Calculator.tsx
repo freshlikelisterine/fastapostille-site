@@ -140,7 +140,7 @@ export function Calculator({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
       </details>
 
       <Link
-        href={{ pathname: "/comanda", query: { act: docSlug, viteza: speed, retur: ret, ...(copies > 1 ? { nr: copies } : {}) } }}
+        href={{ pathname: "/order", query: { doc: docSlug, speed, return: ret, ...(copies > 1 ? { copies } : {}) } }}
         className={`btn btn-primary btn-block ${styles.cta}`}
       >
         <span>{t("continue")}</span>

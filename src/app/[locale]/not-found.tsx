@@ -21,7 +21,7 @@ export default function NotFound() {
           <Link href="/" className="btn btn-primary">
             {t("home")}
           </Link>
-          <Link href="/urmareste" className="btn btn-secondary">
+          <Link href="/track" className="btn btn-secondary">
             {t("track")}
           </Link>
           <a className="btn btn-secondary" href={whatsappHref(w("prefill"))} target="_blank" rel="noopener">

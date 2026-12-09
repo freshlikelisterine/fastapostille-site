@@ -133,17 +133,44 @@
 
 /* next working day: price for 1 to 10 documents */
 .tiers {
-  margin: 28px 0 0;
+  margin: 32px 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 44px 16px;
+  padding-bottom: 36px; /* room for the tallest pile */
 }
-.tiers div {
+/* a sheet of paper: portrait, square corners, folded top right */
+.sheet {
+  position: relative;
+  aspect-ratio: 1 / 1.25;
   background: #fff;
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  display: grid;
-  gap: 2px;
+  border-radius: 3px;
+  outline: 1px solid #d9d4d8;
+  outline-offset: -1px;
+  padding: 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* faint ruled lines, like printed text */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 11px,
+    #eeebed 11px 12px
+  );
+  background-size: 62% 36%;
+  background-position: 16px 54px;
+  background-repeat: no-repeat;
+}
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(225deg, var(--tint) 50%, #e4e0e3 50%);
+  border-bottom-left-radius: 3px;
+  box-shadow: -1px 1px 0 #d9d4d8;
 }
 .tiers dt {
   color: var(--muted);
@@ -151,19 +178,49 @@
 }
 .tiers dd {
   margin: 0;
-  font-size: 1.25rem;
+  display: grid;
+  gap: 2px;
+}
+.sheetPrice {
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem);
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
+}
+.sheetEach {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.tiersAfter {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.tiersAfter strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* phones: shorter sheets, so ten of them don't make the page endless */
+@media (max-width: 639px) {
+  .tiers {
+    gap: 36px 14px;
+  }
+  .sheet {
+    aspect-ratio: 1 / 0.92;
+    background-size: 58% 24px;
+    background-position: 16px 48px;
+  }
 }
 
 @media (min-width: 640px) {
   .tiers {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 960px) {
   .tiers {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 48px 24px;
   }
   .split {
     grid-template-columns: 1fr 1fr;

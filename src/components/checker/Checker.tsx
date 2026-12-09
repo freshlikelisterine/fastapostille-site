@@ -157,7 +157,7 @@ export function Checker() {
           </p>
           <div className={w.actions}>
             {(result === "ok" || result === "cert") && (
-              <Link href={{ pathname: "/comanda", query: { act: slug } }} className="btn btn-primary">
+              <Link href={{ pathname: "/order", query: { doc: slug } }} className="btn btn-primary">
                 {t("orderCta")}
               </Link>
             )}

@@ -3,13 +3,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { TrackForm } from "@/components/TrackForm";
 import styles from "../page-head.module.css";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/urmareste">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/track">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "track" });
   return { title: t("metaTitle") };
 }
 
-export default async function TrackPage({ params }: PageProps<"/[locale]/urmareste">) {
+export default async function TrackPage({ params }: PageProps<"/[locale]/track">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("track");

@@ -37,7 +37,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <JumpLink to="price" className={`btn btn-secondary ${styles.jumpToPrice}`}>
                 {t("ctaPrice")}
               </JumpLink>
-              <Link href="/verifica-actul" className="btn btn-quiet">
+              <Link href="/check-document" className="btn btn-quiet">
                 {t("ctaCheck")}
               </Link>
             </div>
@@ -123,7 +123,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   <p className="muted small">{t("nextdayMore", { price: formatPrice(s.orderTotals[1], locale) })}</p>
                 )}
                 <Link
-                  href={{ pathname: "/comanda", query: { viteza: s.id } }}
+                  href={{ pathname: "/order", query: { speed: s.id } }}
                   className={`btn ${s.id === "standard" ? "btn-primary" : "btn-secondary"}`}
                 >
                   {t("ctaOrder")}
@@ -139,7 +139,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
           </div>
           <p className={styles.more}>
-            <Link href="/preturi" className="text-link">
+            <Link href="/prices" className="text-link">
               {t("pricesMore")}
             </Link>
           </p>
@@ -171,7 +171,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <ul className={styles.docList}>
                   {g.list.map((d) => (
                     <li key={d.slug}>
-                      <Link href={{ pathname: "/comanda", query: { act: d.slug } }}>
+                      <Link href={{ pathname: "/order", query: { doc: d.slug } }}>
                         {d.name[locale]}
                         <Arrow />
                       </Link>
@@ -197,7 +197,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <h2>{t("trackTitle")}</h2>
             <p className="lead">{t("trackLead")}</p>
             <p className={styles.trackCta}>
-              <Link href={{ pathname: "/urmareste/[id]", params: { id: "AP-0042" } }} className="btn btn-secondary">
+              <Link href={{ pathname: "/track/[id]", params: { id: "AP-0042" } }} className="btn btn-secondary">
                 {t("trackCta")}
               </Link>
             </p>

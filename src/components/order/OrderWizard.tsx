@@ -35,16 +35,16 @@ import { Arrow } from "@/components/Arrow";
 import { Link } from "@/i18n/navigation";
 
 type Step =
-  | "act"
-  | "certificare"
-  | "tara"
-  | "ambasada"
-  | "viteza"
-  | "traducere"
-  | "acte"
-  | "retur"
-  | "date"
-  | "verificare";
+  | "document"
+  | "certification"
+  | "country"
+  | "embassy"
+  | "speed"
+  | "translation"
+  | "documents"
+  | "return"
+  | "details"
+  | "review";
 
 type Draft = Partial<OrderItem>;
 
@@ -89,16 +89,16 @@ const emptyDetails: Details = {
 const initialState: State = { items: [{ countryCode: "RO", translation: "none" }], cur: 0, returnId: null, details: emptyDetails };
 
 const stageOf: Record<Step, "docs" | "delivery" | "details" | "pay"> = {
-  act: "docs",
-  certificare: "docs",
-  tara: "docs",
-  ambasada: "docs",
-  viteza: "docs",
-  traducere: "docs",
-  acte: "docs",
-  retur: "delivery",
-  date: "details",
-  verificare: "pay",
+  document: "docs",
+  certification: "docs",
+  country: "docs",
+  embassy: "docs",
+  speed: "docs",
+  translation: "docs",
+  documents: "docs",
+  return: "delivery",
+  details: "details",
+  review: "pay",
 };
 
 const isStep = (s: string | null): s is Step => s !== null && s in stageOf;
@@ -114,7 +114,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
 
   const [ready, setReady] = useState(false);
   const [state, setState] = useState<State>(initialState);
-  const [step, setStep] = useState<Step>("act");
+  const [step, setStep] = useState<Step>("document");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [query, setQuery] = useState("");
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -141,28 +141,28 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
       }
     } catch {}
     const q = new URLSearchParams(window.location.search);
-    const act = q.get("act");
+    const act = q.get("doc");
     if (act && documents.some((d) => d.slug === act) && !next.items.some((i) => i.documentSlug === act)) {
       const item: Draft = { ...next.items[next.cur], documentSlug: act };
-      const speed = q.get("viteza") as SpeedId | null;
+      const speed = q.get("speed") as SpeedId | null;
       if (speed && speeds.some((s) => s.id === speed)) item.speed = speed;
-      const tr = q.get("traducere") as TranslationChoice | null;
+      const tr = q.get("translation") as TranslationChoice | null;
       if (tr) item.translation = tr;
-      // nr = how many of this document, from the calculator's counter
-      const nr = Math.min(10, Math.max(1, Number(q.get("nr")) || 1));
+      // copies = how many of this document, from the calculator's counter
+      const nr = Math.min(10, Math.max(1, Number(q.get("copies")) || 1));
       const items = [...next.items];
       items.splice(next.cur, 1, ...Array.from({ length: nr }, () => ({ ...item })));
       next = { ...next, items };
-      const ret = q.get("retur") as ReturnId | null;
+      const ret = q.get("return") as ReturnId | null;
       if (ret && returns.some((r) => r.id === ret)) next.returnId = ret;
-    } else if (q.get("viteza") && !next.items[next.cur].speed) {
+    } else if (q.get("speed") && !next.items[next.cur].speed) {
       const items = [...next.items];
-      items[next.cur] = { ...items[next.cur], speed: q.get("viteza") as SpeedId };
+      items[next.cur] = { ...items[next.cur], speed: q.get("speed") as SpeedId };
       next = { ...next, items };
     }
-    const pas = q.get("pas");
+    const pas = q.get("step");
     setState(next);
-    setStep(isStep(pas) ? pas : "act");
+    setStep(isStep(pas) ? pas : "document");
     setToday(new Date());
     setReady(true);
   }, []);
@@ -174,9 +174,9 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
   // browser back and forward move between steps
   useEffect(() => {
     const onPop = () => {
-      const pas = new URLSearchParams(window.location.search).get("pas");
+      const pas = new URLSearchParams(window.location.search).get("step");
       setErrors({});
-      setStep(isStep(pas) ? pas : "act");
+      setStep(isStep(pas) ? pas : "document");
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -209,7 +209,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
   const go = useCallback((next: Step) => {
     setErrors({});
     setStep(next);
-    window.history.pushState(null, "", `${window.location.pathname}?pas=${next}`);
+    window.history.pushState(null, "", `${window.location.pathname}?step=${next}`);
   }, []);
 
   const item = state.items[state.cur] ?? {};
@@ -260,29 +260,29 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
   // step flow
   function afterDocument() {
     if (!item.documentSlug) return setErrors({ document: t("errors.choose") });
-    go(doc?.needsCertification ? "certificare" : "tara");
+    go(doc?.needsCertification ? "certification" : "country");
   }
   function afterCountry() {
     if (!item.countryCode) return setErrors({ country: t("errors.choose") });
-    if (item.countryCode === "other" || (country && !country.hague)) return go("ambasada");
-    go("viteza");
+    if (item.countryCode === "other" || (country && !country.hague)) return go("embassy");
+    go("speed");
   }
   function afterSpeed() {
     if (!item.speed) return setErrors({ speed: t("errors.choose") });
-    if (doc?.fixedTranslation) return go("traducere");
+    if (doc?.fixedTranslation) return go("translation");
     setItem({ translation: "none" });
-    go("acte");
+    go("documents");
   }
   function afterTranslation() {
-    go("acte");
+    go("documents");
   }
   function addAnother() {
     setState((s) => ({ ...s, items: [...s.items.filter(isComplete), { countryCode: "RO", translation: "none" }], cur: s.items.filter(isComplete).length }));
-    go("act");
+    go("document");
   }
   function editItem(index: number) {
     setState((s) => ({ ...s, cur: index }));
-    go("act");
+    go("document");
   }
   function removeItem(index: number) {
     setState((s) => {
@@ -292,7 +292,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
   }
   function afterBasket() {
     setState((s) => ({ ...s, items: s.items.filter(isComplete), cur: Math.max(0, s.items.filter(isComplete).length - 1) }));
-    go("retur");
+    go("return");
   }
   function chooseReturn(id: ReturnId) {
     const region = returns.find((r) => r.id === id)?.region;
@@ -305,7 +305,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     if (!state.returnId) return setErrors({ return: t("errors.choose") });
     if (ret?.region === "abroad" && !countries.some((c) => c.code === state.details.country))
       return setErrors({ dcountry: t("errors.country") });
-    go("date");
+    go("details");
   }
   function afterDetails() {
     const d = state.details;
@@ -321,7 +321,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     if (!d.startNow) e.startNow = t("errors.startNow");
     if (!d.terms) e.terms = t("errors.terms");
     if (Object.keys(e).length) return setErrors(e);
-    go("verificare");
+    go("review");
   }
   async function pay() {
     if (paying) return;
@@ -347,15 +347,15 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
 
   function back() {
     const prev: Partial<Record<Step, Step>> = {
-      certificare: "act",
-      tara: doc?.needsCertification ? "certificare" : "act",
-      ambasada: "tara",
-      viteza: "tara",
-      traducere: "viteza",
-      acte: doc?.fixedTranslation ? "traducere" : "viteza",
-      retur: "acte",
-      date: "retur",
-      verificare: "date",
+      certification: "document",
+      country: doc?.needsCertification ? "certification" : "document",
+      embassy: "country",
+      speed: "country",
+      translation: "speed",
+      documents: doc?.fixedTranslation ? "translation" : "speed",
+      return: "documents",
+      details: "return",
+      review: "details",
     };
     const p = prev[step];
     if (p) go(p);
@@ -433,7 +433,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
   // ---- steps ----
   let content: React.ReactNode = null;
 
-  if (step === "act") {
+  if (step === "document") {
     const q = query.trim().toLowerCase();
     const filtered = documents.filter((d) => !q || d.name[locale].toLowerCase().includes(q) || d.name.en.toLowerCase().includes(q));
     content = (
@@ -499,7 +499,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "certificare" && doc) {
+  if (step === "certification" && doc) {
     content = (
       <>
         {backLink}
@@ -507,12 +507,12 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
         <p className={styles.body}>
           {t("certBody", { doc: doc.name[locale].toLowerCase(), price: formatPrice(surcharges.certification, locale) })}
         </p>
-        {cont(() => go("tara"))}
+        {cont(() => go("country"))}
       </>
     );
   }
 
-  if (step === "tara") {
+  if (step === "country") {
     content = (
       <>
         {backLink}
@@ -544,7 +544,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "ambasada") {
+  if (step === "embassy") {
     const other = item.countryCode === "other";
     const name = countryName(item.countryCode);
     content = (
@@ -562,7 +562,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
             <WhatsAppIcon size={20} />
             {t("embassyCta")}
           </a>
-          <button type="button" className="btn btn-quiet" onClick={() => go("tara")}>
+          <button type="button" className="btn btn-quiet" onClick={() => go("country")}>
             {t("embassyBack")}
           </button>
         </div>
@@ -570,7 +570,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "viteza") {
+  if (step === "speed") {
     content = (
       <>
         {backLink}
@@ -608,7 +608,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "traducere") {
+  if (step === "translation") {
     const options: { id: TranslationChoice; label: string }[] = [
       { id: "none", label: t("translationNone") },
       ...translationLanguages.map((lang) => ({ id: lang, label: t(`translationInto.${lang}`) })),
@@ -645,7 +645,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "acte") {
+  if (step === "documents") {
     content = (
       <>
         {backLink}
@@ -693,7 +693,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "retur") {
+  if (step === "return") {
     const regions = [
       { id: "uk", title: t("returnUk") },
       { id: "abroad", title: t("returnAbroad") },
@@ -765,7 +765,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "date") {
+  if (step === "details") {
     const d = state.details;
     const field = (
       key: "name" | "email" | "phone" | "address" | "postcode",
@@ -818,7 +818,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
                   <span className="label">{t("country")}</span>
                   <p className={styles.fixedValue}>
                     {countryName(d.country) || (locale === "ro" ? "Regatul Unit" : "United Kingdom")}{" "}
-                    <button type="button" className={styles.linkBtn} onClick={() => go("retur")}>
+                    <button type="button" className={styles.linkBtn} onClick={() => go("return")}>
                       {t("change")}
                     </button>
                   </p>
@@ -871,7 +871,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
                     {key === "terms"
                       ? t.rich("terms", {
                           link: (chunks) => (
-                            <Link className="text-link" href="/termeni" target="_blank">
+                            <Link className="text-link" href="/terms" target="_blank">
                               {chunks}
                             </Link>
                           ),
@@ -888,7 +888,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  if (step === "verificare") {
+  if (step === "review") {
     const r = returns.find((x) => x.id === state.returnId);
     const d = state.details;
     content = (
@@ -927,7 +927,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
         <div className={styles.reviewCard}>
           <div className={styles.reviewHead}>
             <strong>{r?.name[locale]}</strong>
-            <button type="button" className={styles.linkBtn} onClick={() => go("retur")}>
+            <button type="button" className={styles.linkBtn} onClick={() => go("return")}>
               {t("change")}
             </button>
           </div>
@@ -939,7 +939,7 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
         <div className={styles.reviewCard}>
           <div className={styles.reviewHead}>
             <strong>{d.name}</strong>
-            <button type="button" className={styles.linkBtn} onClick={() => go("date")}>
+            <button type="button" className={styles.linkBtn} onClick={() => go("details")}>
               {t("change")}
             </button>
           </div>
@@ -993,8 +993,8 @@ export function OrderWizard({ testMode = false }: { testMode?: boolean }) {
     );
   }
 
-  const showSummary = step !== "verificare";
-  const sumLines = step === "act" || step === "certificare" || step === "tara" || step === "viteza" || step === "traducere" ? previewLines : lines;
+  const showSummary = step !== "review";
+  const sumLines = step === "document" || step === "certification" || step === "country" || step === "speed" || step === "translation" ? previewLines : lines;
   const sumTotal = sumLines === previewLines ? previewTotal : total;
 
   return (

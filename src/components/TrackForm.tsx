@@ -18,7 +18,7 @@ export function TrackForm() {
     setError(null);
     try {
       // static preview: only the demo order exists
-      if (id.trim().toUpperCase() === "AP-0042") return window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${locale}/urmareste/AP-0042/`);
+      if (id.trim().toUpperCase() === "AP-0042") return window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${locale}/track/AP-0042/`);
       if (process.env.NEXT_PUBLIC_BASE_PATH !== undefined) return (setError("notFound"), setBusy(false));
       const res = await fetch("/api/track", {
         method: "POST",
